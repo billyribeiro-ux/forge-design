@@ -1,0 +1,38 @@
+# 5-iter smoke check for Forge-Design-27B release_v7.1 local MLX QLoRA
+model: "/Users/billyribeiro/models/forge-design-27b-v7-6bit-mtp-vision"
+train: true
+fine_tune_type: "lora"
+optimizer: "adamw"
+data: "/Users/billyribeiro/forge-design-27b/data/release_v7_1"
+seed: 20261208
+
+num_layers: 16
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.05
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "linear_attn.in_proj_qkv"
+    - "linear_attn.in_proj_z"
+    - "linear_attn.out_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"
+
+batch_size: 1
+grad_accumulation_steps: 1
+iters: 5
+val_batches: 4
+learning_rate: 1.5e-5
+steps_per_report: 1
+steps_per_eval: 5
+save_every: 5
+max_seq_length: 1024
+mask_prompt: false
+grad_checkpoint: true
+clear_cache_threshold: 4096
+adapter_path: "/Users/billyribeiro/forge-design-27b/exports/release_v7_1_run/smoke5_adapter"

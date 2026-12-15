@@ -1,0 +1,288 @@
+{
+  "contract_version": "forge-design-27b-wave0-v1",
+  "baseline_anchor": "2026-12-10",
+  "workspace_root": "/Users/billyribeiro/forge-design-27b",
+  "sole_write_root": "/Users/billyribeiro/forge-design-27b",
+  "final_export_target": "/Users/billyribeiro/models/forge-design-27b-6bit-mtp-vision",
+  "forge_mighty_merge_contract": {
+    "required_certification_schema": "forge-design-wave10-v1",
+    "required_certification_status": "PASSED",
+    "stack": {
+      "svelte": "5.60.2",
+      "@sveltejs/kit": "3.5.2",
+      "@sveltejs/vite-plugin-svelte": "7.3.3",
+      "@sveltejs/adapter-static": "4.0.1",
+      "svelte-check": "4.7.9",
+      "typescript": "6.0.3",
+      "@typescript/native": "npm:typescript@7.0.2",
+      "vite": "8.4.2",
+      "vite-plus": "1.10.0",
+      "oxlint": "1.97.0",
+      "valibot": "1.6.0",
+      "gsap": "3.15.1",
+      "lenis": "1.3.30",
+      "tempus": "1.0.0",
+      "three": "0.187.0",
+      "@types/three": "0.187.0",
+      "ogl": "1.0.11",
+      "d3": "7.9.2",
+      "lightweight-charts": "5.4.0",
+      "playwright-core": "1.65.2",
+      "node": ">=26.15.0",
+      "kit_config": "vite.config.ts",
+      "subpath_imports": "#lib/*",
+      "typecheck": "svelte-check --tsgo",
+      "test_import": "vite-plus/test"
+    },
+    "registers": {
+      "T0_ENTERPRISE": "Calm product UI with accessible controls and bounded interaction motion",
+      "AWWWARDS_EDITORIAL": "T1 through T3 expressive editorial and motion work"
+    },
+    "forbid_rust_in_design_corpus": true,
+    "training_envelope_source": "training_envelope",
+    "requires_empirical_merge_replay": true
+  },
+  "read_only_roots": [
+    "/Users/billyribeiro/forge-motion-corpus",
+    "/Users/billyribeiro/.forge/patterns",
+    "/Users/billyribeiro/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B/snapshots/37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  ],
+  "pinned_base_model": {
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "local_snapshot_dir": "/Users/billyribeiro/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B/snapshots/37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "chat_template_sha256": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+    "vision_tensors": 333,
+    "mtp_tensors": 29,
+    "mtp_fc_unquantized": true
+  },
+  "training_envelope": {
+    "sft": {
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "use_rslora": false,
+      "effective_scale": 2.0,
+      "lora_dropout": 0.0,
+      "visual_frozen": true,
+      "modules_to_save": null,
+      "lr": 5e-05,
+      "epochs": 1.0,
+      "grad_accum": 16,
+      "max_seq_len": 16384,
+      "target_rows": 3300,
+      "multimodal_interleave": "uniform_stratified",
+      "optimizer": "paged_adamw_8bit",
+      "chunked_lm_head_chunk_size": 1024,
+      "cuda_alloc_conf": "expandable_segments:True",
+      "estimated_peak_vram_gib": 74.7
+    },
+    "divpo": {
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "use_rslora": false,
+      "effective_scale": 2.0,
+      "visual_frozen": true,
+      "beta": 1.2,
+      "nll_weight": 0.35,
+      "lr": 1e-06,
+      "min_lr": 3e-07,
+      "epochs": 1.0,
+      "grad_accum": 8,
+      "max_seq_len": 12288,
+      "length_norm": true,
+      "precompute_ref_logprobs": true,
+      "sequential_detached_pair_backward": true,
+      "quarter_epoch_checkpoints": [
+        "ep0_25",
+        "ep0_50",
+        "ep0_75",
+        "ep1_00"
+      ],
+      "gamma_sweep_grid": [
+        0.4,
+        0.55,
+        0.7,
+        0.85,
+        1.0
+      ],
+      "optimizer": "paged_adamw_8bit",
+      "chunked_lm_head_chunk_size": 1024,
+      "cuda_alloc_conf": "expandable_segments:True",
+      "estimated_peak_vram_gib": 71.0,
+      "target_pairs": 650,
+      "multimodal_pair_ratio": 0.277
+    },
+    "compute_ceiling_cu": 250,
+    "target_frobenius_drift_range": [
+      0.006,
+      0.012
+    ],
+    "max_spectral_drift": 0.07,
+    "min_mtp_acceptance_rate": 0.72
+  },
+  "multimodal_pixel_parity": {
+    "qwen38_patch_size": 16,
+    "qwen38_merge_size": 2,
+    "qwen38_spatial_factor": 32,
+    "qwen38_image_token_id": 248056,
+    "min_pixels": 65536,
+    "max_pixels": 16777216,
+    "max_side": 2048,
+    "desktop_viewport": [
+      1440,
+      900
+    ],
+    "desktop_dsf": 1,
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "mobile_dsf": 2,
+    "mobile_png_size": [
+      780,
+      1688
+    ],
+    "motion_contact_sheet_size": [
+      1200,
+      675
+    ],
+    "motion_contact_sheet_grid": [
+      3,
+      2
+    ],
+    "lane_d6_image_mix": {
+      "forge_daemon_2img_native": 0.65,
+      "motion_3img_with_contact_sheet": 0.35
+    },
+    "max_visual_tokens_per_turn": 3600
+  },
+  "interaction_ratio": {
+    "agentic_tool_loop": 0.6,
+    "single_shot": 0.3,
+    "plan_mode_readonly": 0.1
+  },
+  "think_manifesto_policy": {
+    "style": "natural_prose_bullets",
+    "forbid_ascii_boxes": true,
+    "forbid_full_code_in_think": true,
+    "target_token_range": [
+      120,
+      260
+    ],
+    "required_decisions": [
+      "aesthetic_world_and_motion_tier",
+      "oklch_palette_and_contrast",
+      "typography_pairing_and_scale",
+      "signature_interaction_detail",
+      "desktop_to_mobile_390px_adaptation",
+      "ticker_disposal_and_reduced_motion_contract"
+    ]
+  },
+  "global_hard_bans": {
+    "forbid_frameworks": [
+      "react",
+      "react-dom",
+      "vue",
+      "curtainsjs",
+      "theatre-js"
+    ],
+    "forbid_tailwind": [
+      "tailwindcss",
+      "@tailwind",
+      "@import \"tailwindcss\"",
+      "bg-slate-950",
+      "bg-gradient-to-",
+      "rounded-3xl",
+      "backdrop-blur-"
+    ],
+    "forbid_lucide": [
+      "lucide-svelte",
+      "@lucide/svelte",
+      "lucide-react"
+    ],
+    "forbid_svelte4": [
+      "export let ",
+      "$:",
+      "on:click",
+      "on:input",
+      "on:submit",
+      "on:change",
+      "<slot",
+      "createEventDispatcher"
+    ],
+    "forbid_legacy_imports": [
+      "$lib/",
+      "$app/stores",
+      "$app/environment",
+      "$env/",
+      "$service-worker",
+      "invalidateAll",
+      "pushState(",
+      "replaceState(",
+      "{@const",
+      "from 'vitest'",
+      "from \"vitest\""
+    ],
+    "forbid_legacy_config": [
+      "svelte.config.js"
+    ],
+    "forbid_ts_escapes": [
+      ": any",
+      "as any",
+      "as unknown as",
+      "@ts-ignore",
+      "@ts-nocheck",
+      "oxlint-disable",
+      "eslint-disable"
+    ],
+    "forbid_rust": [
+      "fn main(",
+      "use axum::",
+      "Cargo.toml",
+      "#[derive("
+    ],
+    "forbid_host_paths": [
+      "/Users/"
+    ],
+    "forbid_slop_brands": [
+      "Aether",
+      "Lumina",
+      "Nexus",
+      "Obsidian Atelier",
+      "Vanguard AI",
+      "Synthetix",
+      "Elevate your workflow"
+    ]
+  },
+  "visual_kinematics_gates": {
+    "max_cls": 0.05,
+    "max_inp_ms": 16.0,
+    "max_console_errors": 0,
+    "max_page_errors": 0,
+    "max_webgl_errors": 0,
+    "max_horizontal_overflow_px": 0,
+    "max_leaked_rafs_after_unmount": 0,
+    "min_h1_body_ratio_editorial": 2.4,
+    "min_h1_body_ratio_workspace": 1.6,
+    "min_apca_lc_body": 60.0,
+    "min_apca_lc_large": 45.0,
+    "neural_embedder": "Xenova/dinov2-small",
+    "embedding_dim": 768,
+    "max_intra_corpus_visual_cosine": 0.88,
+    "max_slop_centroid_cosine": 0.84,
+    "reduced_motion_max_delta": 0.025
+  },
+  "leakage_firewall": {
+    "frozen_arena_benchmark": "/Users/billyribeiro/forge-design-27b/evals/arena_briefs_20.jsonl",
+    "frozen_enterprise_benchmark": "evals/arena_enterprise_20.jsonl",
+    "arena_sha256": [
+      "7fdcc6ea206e4cf4c29509bf6e93f8f5e67aa0e3dea37f67d70a4ddf1f585efb",
+      "cd933140c41860d56bc2cdd7644f781576fe8c981cc8e1d72e682e4a31617b53"
+    ],
+    "frozen_v1_benchmarks_dir": "/Users/billyribeiro/forge-design-27b/evals",
+    "frozen_v11_motion_benchmark": "/Users/billyribeiro/forge-design-27b/evals/motion_filmstrip_bench_20.jsonl",
+    "word_ngram_size": 6,
+    "benchmark_jaccard_fail_threshold": 0.55,
+    "intra_lane_clone_jaccard_fail_threshold": 0.78
+  }
+}

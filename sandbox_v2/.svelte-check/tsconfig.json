@@ -1,0 +1,36 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDirs": [
+      "..",
+      "svelte"
+    ],
+    "allowArbitraryExtensions": true,
+    "noEmit": true,
+    "incremental": false,
+    "tsBuildInfoFile": "tsbuildinfo.json",
+    "paths": {
+      "#lib": [
+        "../src/lib/index.ts",
+        "./svelte/src/lib/index.ts"
+      ],
+      "#lib/*": [
+        "../src/lib/*",
+        "./svelte/src/lib/*"
+      ]
+    }
+  },
+  "files": [
+    "../../../../../../../../../Users/billyribeiro/forge-design-27b/sandbox_v2/node_modules/.pnpm/svelte-check@4.7.9_picomatch@4.0.7_svelte@5.60.2_typescript@6.0.3/node_modules/svelte-check/dist/src/svelte-shims-v4.d.ts",
+    "../../../../../../../../../Users/billyribeiro/forge-design-27b/sandbox_v2/node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/svelte-html.d.ts"
+  ],
+  "include": [
+    "../src/**/*.ts",
+    "../src/**/*.svelte",
+    "svelte/src/**/*.ts",
+    "svelte/src/**/*.d.svelte.ts"
+  ],
+  "exclude": [
+    "../src/App.svelte"
+  ]
+}

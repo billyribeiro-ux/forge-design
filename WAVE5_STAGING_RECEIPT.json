@@ -1,0 +1,1781 @@
+{
+  "status": "staged",
+  "published": false,
+  "greenfield_candidates": 30,
+  "plan_candidates": 180,
+  "css_important_baseline": {},
+  "unresolved_edits": [],
+  "studio_drops": 128,
+  "studio_drops_already_merged": 43,
+  "studio_drop_status_counts": {
+    "exact_ingest_receipt_found": 98,
+    "missing_exact_ingest_receipt": 2,
+    "requires_repair_and_reverification": 28
+  },
+  "studio_drop_css_repair_candidates": 28,
+  "studio_drop_promotion_candidates": 55,
+  "studio_drop_promotion_candidates_sha256": "81268940fb5fc207b8f8be52d16f1ae09c80d2ce22414af9f20af7bd8c6ab249",
+  "studio_drop_css_repairs_sha256": "8a7a9f09e4449df30479554a9a2906a1b9ff95128e98e74dee4d13f41f17f8f1",
+  "studio_drop_audit": [
+    {
+      "id": "drop_16_narita_wind_tunnel_fluid_fa9a6fed",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_01_monza_telemetry_cf0daa30",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_02_kurogane_foundry_7976912e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_03_carrara_monograph_636da375",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_04_basel_ink_press_16e5f6e2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_06_cern_attractor_0d9103f3",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_07_antwerp_type_atelier_f299d053",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_08_reykjavik_camera_rail_a3a85bfd",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_09_patagonia_topography_c4ce0a3c",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_10_zurich_clearing_desk_46f401cb",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_11_lyon_silk_lookbook_2f42cdb5",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_12_oslo_harmonic_synth_3dc16e9e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_13_vicenza_stone_archive_bf6483da",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_14_svalbard_aperture_3df1be31",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_15_dessau_spatial_board_a0a3d5f4",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_16_bosphorus_arc_radar_9235d762",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_17_porto_risograph_zine_3d22cda1",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_18_rotterdam_liquid_wipe_1cd66f2b",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_19_kronberg_rotary_tuner_291f1075",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_20_tampere_phosphor_scope_219eb6d5",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_21_malmo_ceramic_kiln_4b122fe8",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_22_stockholm_fm_sequencer_454ac121",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_23_lausanne_biometric_ecg_43a9e2c2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_24_glashutte_escapement_0e687030",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_25_siena_terracotta_press_8a4c6c04",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_26_kew_nocturnal_flora_1bd008b3",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_27_como_caustic_glass_03f2b72c",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_29_weimar_bauhaus_blocks_0733cdf2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_30_kyushu_spatial_glass_f6d469f3",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_02_amber_lens_5531b81a",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_04_press_wash_0466f102",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_09_tidal_salt_74234651",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_01_ephemeris_room_e810e988",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_02_aniline_register_c5a05560",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_03_permafrost_station_41ce61c1",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_04_salt_glaze_3c9b3ab4",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_05_whale_call_65070314",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_08_folded_aqueduct_a9acabea",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_10_mica_atlas_fe2f1884",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_11_soft_iron_22448bb9",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_15_midnight_tideglass_6c3d66c7",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_17_aural_shadow_bbc6a366",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b2_18_thread_lattice_5dfa06ac",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": true
+    },
+    {
+      "id": "drop_openai_b3_17_ceramic_disc_0aa75944",
+      "status": "missing_exact_ingest_receipt",
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b4_04_shale_split_caa2494e",
+      "status": "missing_exact_ingest_receipt",
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_01_mercurial_canal_09051aa8",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_02_quartz_fold_497a29f9",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_05_sintered_snow_f4914c9a",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_06_ink_compass_8e41cbe8",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_07_kiln_current_30948edf",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_08_creamery_index_08c5c958",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_09_orbital_chord_12b90deb",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_15_arc_lantern_f6647b01",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b3_18_silk_screen_aedbbfa7",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b4_02_vinegar_mother_93107ce3",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b4_03_ring_umbra_ca4042e2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b4_06_tessera_catalog_35c8355e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b4_08_saffron_drum_31281f9f",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_02_jena_optical_glass_2423f260",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/optical.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_03_arousa_tidal_atlas_45813ef0",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": true,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_04_manchester_ink_works_8d8afc23",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/ink.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_05_lausanne_timetable_f8c06ea4",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/timetable.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_06_brighton_field_computation_c301eb5e",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/field.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_07_ghent_weight_atelier_1c58824c",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/atelier.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_09_faroe_phenology_journal_e223cd5a",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/journal.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_10_albi_dye_reactor_1fd07fd4",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/console.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_11_jena_chrome_monolith_9e1983de",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/lookbook.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_12_bergen_hydrophone_e6f6e827",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/instrument.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_13_alentejo_limestone_rail_3217d136",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/rail.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_15_kyoto_murmur_washi_bd57b467",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/washi.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_16_lanzarote_particle_aperture_8e071bc9",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/aperture.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_17_delft_pendulum_blueprint_5615cf27",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/blueprint.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_18_marrakech_cloth_folio_a114b28f",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/cloth.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_19_valais_mineral_strata_79944e7f",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/strata.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_21_kew_wave_archive_b5fe0984",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/archive.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_22_biella_cashmere_pdp_8f095470",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/atelier.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        },
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_24_copenhagen_modular_sofa_e52319f8",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_26_barcelona_architecture_index_4ab134b9",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_29_milan_lighting_catalog_d9bb267b",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_30_reykjavik_geothermal_journal_dcdcf2c9",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_31_geneva_private_aviation_charter_511b0ce6",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_01_bologna_letterpress_physics_ebe8c04c",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_03_antwerp_prism_refraction_879dea33",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_04_seoul_kinetic_poster_wall_4603781a",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_05_vienna_gravity_pendulum_loom_efa6d6a2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_06_berlin_tape_delay_lab_59b1d2d3",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_08_lisbon_tile_mosaic_physics_db008511",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_01_nordic_grid_exchange_22aca45e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_03_linear_sprint_board_36077947",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_04_sketchbook_system_architect_643ea27d",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_05_climate_anomaly_stripes_98ecbee3",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_07_editorial_typography_specimen_25d2a7a4",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_08_supply_chain_sankey_819848c2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_09_crypto_options_greeks_desk_782b4035",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b5_10_urban_transit_isochrone_8a9ee86e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_25_stockholm_ev_launch_83ed9ec0",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_11_chladni_snare_membrane_13d07c70",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_14_cymbal_shimmer_foundry_3ef370e2",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_15_drumstick_rebound_physics_09f81c9a",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_15_moeller_rebound_notebook_26fcaed1",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_16_venice_tidal_glass_pavilion_e9fe55db",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_17_tokyo_origami_fold_engine_d944a5db",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_11_henrik_voss_arena_cinema_a4dbf832",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_12_chladni_snare_resonance_2e7d32c6",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_13_istanbul_b20_cymbal_foundry_1189dbc8",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_16_venice_tidal_caustic_monograph_2d42a569",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_17_tokyo_miura_origami_architecture_7fd562a5",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_18_zurich_ferrofluid_monolith_af3987a4",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_32_soren_kald_world_tour_1b9020d0",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_33_istanbul_hand_hammered_cymbals_7159aec5",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_35_berlin_film_scoring_stage_30eac610",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_39_london_fintech_api_docs_78c12247",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_kimi_40_milan_editorial_checkout_flow_d3c8204d",
+      "status": "requires_repair_and_reverification",
+      "violations": [
+        {
+          "file": "src/styles/checkout.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        },
+        {
+          "file": "src/styles/reset.css",
+          "rule": "ban_important_outside_reduced_motion",
+          "severity": "error",
+          "detail": "Resolve specificity through the cascade"
+        }
+      ],
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_01_pocket_microtiming_lab_ce2a110e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_02_metric_modulation_calculator_d08d263e",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_03_drum_room_eq_transient_desk_0f5826ae",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_04_world_tour_routing_map_aa2aa2b6",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_05_maritime_shipping_corridors_3e850fae",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_06_sketchbook_drum_chart_notation_5fba32ac",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": true,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_08_editorial_design_token_matrix_550066cd",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_09_seismic_waveform_observatory_00357cd5",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_openai_b6_10_architectural_daylight_planner_47d052e4",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_14_ghost_note_polyrhythm_sculpture_33e18ecb",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_neon_20_kyoto_bamboo_wind_chimes_f055e5b6",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": false,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_qwen_05_maestro_practice_atlas_6579bc05",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_qwen_06_lido_tidal_sheet_92cfd784",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_qwen_09_kyoto_riso_calendar_37f04c47",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    },
+    {
+      "id": "drop_qwen_10_rotterdam_wind_load_console_fd85e5ce",
+      "status": "exact_ingest_receipt_found",
+      "stack_telemetry": {
+        "attach": false,
+        "vite_config": false,
+        "lib_subpaths": false,
+        "layer": true,
+        "oklch": false,
+        "fluid_clamp": false,
+        "container_query": false
+      },
+      "already_merged": false
+    }
+  ],
+  "greenfield_sha256": "6302b59ce9aed01ee16771b0199b27885f1feffd54b1485a5e06537046c92888",
+  "plans_sha256": "c2163640e0dda58453c5dd6066556d66b33367b73e878f5ca00a932cb5566485"
+}

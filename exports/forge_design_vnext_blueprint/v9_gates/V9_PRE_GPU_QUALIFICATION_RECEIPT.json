@@ -1,0 +1,18 @@
+{
+  "schema": "forge-design-v9-pre-gpu-qualification-v1",
+  "all_6_gates_passed": true,
+  "cloud_gpu_spend_usd": 0.0,
+  "train_path": "/Users/billyribeiro/forge-design-27b/data/release_v9/train_sft_mix.jsonl",
+  "valid_path": "/Users/billyribeiro/forge-design-27b/data/release_v9/valid_sft_mix.jsonl",
+  "train_sha256": "7f70daf30fe2779afb3b33d12ee97d28d6cadc0043dc9c4cb1b41a411bde6a70",
+  "valid_sha256": "320bbd8f45fff3cc0565ebd61ab43b1f48802dcf8e4a557df341273f2df3079d",
+  "elapsed_s": 434.82,
+  "gates": {
+    "gate1_hygiene_clone_share": true,
+    "gate2_compiler_autofixer_playwright": true,
+    "gate3_dinov2_vlm_parity": true,
+    "gate4_acp_wire_omlx_replay": true,
+    "gate5_4benchmark_leakage": true,
+    "gate6_dry_run_mlx6_baseline": true
+  }
+}

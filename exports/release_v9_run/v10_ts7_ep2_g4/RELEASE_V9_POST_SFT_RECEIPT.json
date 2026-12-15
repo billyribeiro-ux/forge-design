@@ -1,0 +1,58 @@
+{
+  "schema": "forge-design-v9-post-sft-v1",
+  "adapter_dir": "exports/release_v9_run/v10_ts7_ep2_g4/release_v9_post_sft_adapter",
+  "intermediate_slots": [
+    "sft_ep0_50",
+    "sft_ep0_75",
+    "sft_ep0_80",
+    "sft_ep0_85"
+  ],
+  "vision_sha256": "bc9259d14a2906f27ef70bca65d1da97040db2887070afa14301b2a1d7d4e30b",
+  "pre_buckets": {
+    "enterprise_editorial": 0.5184,
+    "motion_webgl": 0.56558,
+    "sveltekit_core": 0.74229,
+    "vlm_visual": 2.11091
+  },
+  "post_buckets": {
+    "enterprise_editorial": 0.3432,
+    "motion_webgl": 0.35359,
+    "sveltekit_core": 0.54318,
+    "vlm_visual": 0.77261
+  },
+  "post_sft_buckets": {
+    "enterprise_editorial": 0.3432,
+    "motion_webgl": 0.35359,
+    "sveltekit_core": 0.54318,
+    "vlm_visual": 0.77261
+  },
+  "bucket_deltas": {
+    "enterprise_editorial": -0.1752,
+    "motion_webgl": -0.21199,
+    "sveltekit_core": -0.19911,
+    "vlm_visual": -1.3383
+  },
+  "max_bucket_delta": -0.1752,
+  "sft_bucket_non_regression": true,
+  "post_stats": {
+    "enterprise_editorial": {
+      "rows": 8,
+      "tokens": 18820
+    },
+    "motion_webgl": {
+      "rows": 8,
+      "tokens": 23383
+    },
+    "sveltekit_core": {
+      "rows": 8,
+      "tokens": 8194
+    },
+    "vlm_visual": {
+      "rows": 8,
+      "tokens": 3260
+    }
+  },
+  "mean_sft_loss": 0.41042,
+  "elapsed_s": 4123.18,
+  "next_required_gate": "Export post_sft to MLX6 locally and pass canary_10 >= 8/10 + design_promotion_gate_v2 before any Stage B DPO."
+}

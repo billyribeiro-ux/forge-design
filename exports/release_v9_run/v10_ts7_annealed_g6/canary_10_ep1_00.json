@@ -1,0 +1,112 @@
+{
+  "schema": "forge-design-v7-canary10-v1",
+  "model": "v9_ts7ann_ep100",
+  "passed": 4,
+  "total": 10,
+  "min_pass_required": 8,
+  "canary_gate_passed": false,
+  "leakage_check": {
+    "canary_count": 10,
+    "benchmarks_checked": 60,
+    "max_5gram_jaccard": 0.0804,
+    "leakage_hits": [],
+    "passed": true
+  },
+  "elapsed_s": 538.5,
+  "results": [
+    {
+      "id": "canary_01_oslo_horology",
+      "tier": "T2",
+      "passed": true,
+      "sakae_violations": [],
+      "failure_reasons": [],
+      "elapsed_s": 32.823
+    },
+    {
+      "id": "canary_02_graz_modular_synth",
+      "tier": "T2",
+      "passed": false,
+      "sakae_violations": [],
+      "failure_reasons": [
+        "low_apca_body:54.4"
+      ],
+      "elapsed_s": 35.588
+    },
+    {
+      "id": "canary_03_bergen_bathymetry",
+      "tier": "T2",
+      "passed": false,
+      "sakae_violations": [],
+      "failure_reasons": [
+        "canvas_corner_stamp:0.0322"
+      ],
+      "elapsed_s": 35.16
+    },
+    {
+      "id": "canary_04_antwerp_lookbook",
+      "tier": "T1",
+      "passed": true,
+      "sakae_violations": [],
+      "failure_reasons": [],
+      "elapsed_s": 35.097
+    },
+    {
+      "id": "canary_05_mashiko_ceramics",
+      "tier": "T1",
+      "passed": false,
+      "sakae_violations": [],
+      "failure_reasons": [
+        "static_svelte_check_failed"
+      ],
+      "elapsed_s": 31.659
+    },
+    {
+      "id": "canary_06_munich_optics_stage",
+      "tier": "T3",
+      "passed": true,
+      "sakae_violations": [],
+      "failure_reasons": [],
+      "elapsed_s": 38.262
+    },
+    {
+      "id": "canary_07_rotterdam_freight_ledger",
+      "tier": "T0",
+      "passed": true,
+      "sakae_violations": [],
+      "failure_reasons": [],
+      "elapsed_s": 34.896
+    },
+    {
+      "id": "canary_08_reykjavik_geothermal_shader",
+      "tier": "T3",
+      "passed": false,
+      "sakae_violations": [],
+      "failure_reasons": [
+        "page_errors",
+        "webgl_errors",
+        "canvas_corner_stamp:0.0347"
+      ],
+      "elapsed_s": 39.009
+    },
+    {
+      "id": "canary_09_basel_typography_scroll",
+      "tier": "T2",
+      "passed": false,
+      "sakae_violations": [],
+      "failure_reasons": [
+        "frozen_motion_t2"
+      ],
+      "elapsed_s": 28.398
+    },
+    {
+      "id": "canary_10_zurich_grid_analytics",
+      "tier": "T0",
+      "passed": false,
+      "sakae_violations": [],
+      "failure_reasons": [
+        "static_svelte_check_failed"
+      ],
+      "elapsed_s": 34.514
+    }
+  ]
+}

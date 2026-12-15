@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Forge Design 27B Verification Sandbox v2</title>
+    <script>
+      (() => {
+        const activeRafs = new Set();
+        const origRaf = window.requestAnimationFrame.bind(window);
+        const origCancel = window.cancelAnimationFrame.bind(window);
+        window.__FORGE_V2_RAF_SCHEDULED__ = 0;
+        window.__FORGE_V2_RAF_ACTIVE_SET__ = activeRafs;
+        window.__FORGE_V2_WEBGL_ERRORS__ = [];
+        window.__FORGE_V2_WEBGL_CTX_META__ = [];
+
+        window.requestAnimationFrame = (cb) => {
+          // Exclude GSAP 3.15.1 ScrollTrigger's unkillable module-level Firefox repaint loop
+          // (ScrollTrigger.js:61 `_rafBugFix`) which cannot be stopped by ctx.revert()/kill()/ticker.sleep().
+          const isGsapScrollTriggerRafBugFix = typeof cb === "function" && cb.name === "_rafBugFix";
+          if (!isGsapScrollTriggerRafBugFix) {
+            window.__FORGE_V2_RAF_SCHEDULED__ += 1;
+          }
+          const id = origRaf((ts) => {
+            activeRafs.delete(id);
+            cb(ts);
+          });
+          if (!isGsapScrollTriggerRafBugFix) {
+            activeRafs.add(id);
+          }
+          return id;
+        };
+        window.cancelAnimationFrame = (id) => {
+          activeRafs.delete(id);
+          return origCancel(id);
+        };
+
+        // Instrument WebGL / WebGL2 context creation, resource disposal, and silent GLSL compile/link errors
+        const origGetContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+          const ctx = origGetContext.call(this, type, attrs);
+          if (
+            ctx &&
+            (type === "webgl" || type === "webgl2" || type === "experimental-webgl") &&
+            !ctx.__forgeTracked
+          ) {
+            ctx.__forgeTracked = true;
+            const meta = {
+              type,
+              lost: false,
+              programs: new Set(),
+              buffers: new Set(),
+              shaders: new Set(),
+              canvas: this,
+            };
+            window.__FORGE_V2_WEBGL_CTX_META__.push(meta);
+
+            const origGetExt = ctx.getExtension.bind(ctx);
+            ctx.getExtension = (name) => {
+              const ext = origGetExt(name);
+              if (name === "WEBGL_lose_context" && ext && !ext.__forgeWrapped) {
+                ext.__forgeWrapped = true;
+                const origLose = ext.loseContext.bind(ext);
+                ext.loseContext = () => {
+                  meta.lost = true;
+                  return origLose();
+                };
+              }
+              return ext;
+            };
+
+            const origCreateProgram = ctx.createProgram.bind(ctx);
+            ctx.createProgram = () => {
+              const p = origCreateProgram();
+              if (p) meta.programs.add(p);
+              return p;
+            };
+            const origDeleteProgram = ctx.deleteProgram.bind(ctx);
+            ctx.deleteProgram = (p) => {
+              if (p) meta.programs.delete(p);
+              return origDeleteProgram(p);
+            };
+            const origCreateBuffer = ctx.createBuffer.bind(ctx);
+            ctx.createBuffer = () => {
+              const b = origCreateBuffer();
+              if (b) meta.buffers.add(b);
+              return b;
+            };
+            const origDeleteBuffer = ctx.deleteBuffer.bind(ctx);
+            ctx.deleteBuffer = (b) => {
+              if (b) meta.buffers.delete(b);
+              return origDeleteBuffer(b);
+            };
+
+            const origCompile = ctx.compileShader.bind(ctx);
+            ctx.compileShader = (shader) => {
+              const res = origCompile(shader);
+              if (!ctx.getShaderParameter(shader, ctx.COMPILE_STATUS)) {
+                const log = ctx.getShaderInfoLog(shader) || "GLSL shader compile failed";
+                window.__FORGE_V2_WEBGL_ERRORS__.push(`compileShader: ${log.trim()}`);
+              }
+              return res;
+            };
+
+            const origLink = ctx.linkProgram.bind(ctx);
+            ctx.linkProgram = (prog) => {
+              const res = origLink(prog);
+              if (!ctx.getProgramParameter(prog, ctx.LINK_STATUS)) {
+                const log = ctx.getProgramInfoLog(prog) || "WebGL program link failed";
+                window.__FORGE_V2_WEBGL_ERRORS__.push(`linkProgram: ${log.trim()}`);
+              }
+              return res;
+            };
+          }
+          return ctx;
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <button
+      id="v2-harness-unmount"
+      type="button"
+      style="
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: auto;
+        border: 0;
+        padding: 0;
+        background: transparent;
+      "
+      aria-label="Unmount harness"
+    ></button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

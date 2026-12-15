@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "pruned_libraries": ["curtainsjs", "theatre-js", "tailwindcss", "lucide-svelte", "@lucide/svelte", "vitest"],
+  "tier_a_core_weight": 0.80,
+  "tier_b_interop_weight": 0.20,
+  "tier_a_core": [
+    {"id": "svelte5_native_css", "packages": ["svelte", "@sveltejs/kit"], "mandatory_contracts": ["runes_only", "oklch_tokens", "native_css_layers", "reduced_motion"]},
+    {"id": "gsap_lenis_tempus", "packages": ["gsap", "lenis", "tempus"], "mandatory_contracts": ["single_tempus_raf", "gsap_context_revert_on_cleanup", "reduced_motion"]},
+    {"id": "ogl_dom_planes", "packages": ["ogl"], "mandatory_contracts": ["single_shared_canvas", "webgl_context_dispose", "real_img_fallback"]},
+    {"id": "three_threlte_tsl", "packages": ["three", "@threlte/core", "postprocessing", "troika-three-text"], "mandatory_contracts": ["webgpu_tsl_with_webgl2_fallback", "geometry_material_renderer_dispose", "dpr_cap_2"]},
+    {"id": "dataviz_core", "packages": ["d3", "layercake", "lightweight-charts"], "mandatory_contracts": ["tabular_nums", "responsive_resize_observer", "chart_remove_on_cleanup"]},
+    {"id": "bespoke_svg_audio", "packages": ["native_svg", "native_web_audio"], "mandatory_contracts": ["inline_svg_1_25_to_1_75_stroke", "user_gesture_audio_gate", "mute_toggle"]}
+  ],
+  "tier_b_interop": [
+    {"id": "rapier_physics_wasm", "packages": ["@dimforge/rapier2d-compat"], "mandatory_contracts": ["zero_rust_source", "world_free_on_cleanup", "fixed_timestep_cap"]},
+    {"id": "pixi_v8_2d", "packages": ["pixi.js"], "mandatory_contracts": ["app_destroy_on_cleanup", "dpr_cap_2"]},
+    {"id": "rive_state_machines", "packages": ["@rive-app/webgl2"], "mandatory_contracts": ["rive_cleanup_on_unmount", "reduced_motion_pause"]},
+    {"id": "deckgl_maplibre", "packages": ["@deck.gl/core", "@deck.gl/layers", "maplibre-gl"], "mandatory_contracts": ["map_remove_on_cleanup", "deck_finalize_on_cleanup"]},
+    {"id": "dotlottie_spline_rough_tone", "packages": ["@lottiefiles/dotlottie-web", "@splinetool/runtime", "roughjs", "tone"], "mandatory_contracts": ["explicit_dispose", "user_gesture_audio_gate"]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "snapshot_date": "2026-12-10",
+  "svelte": "5.60.2",
+  "sveltekit": "3.5.2",
+  "node_lts": "26.15.0",
+  "files": {
+    "svelte_mcp_sections_index.txt": {
+      "chars": 39701,
+      "lines": 210
+    },
+    "svelte_5_60_official_docs.md": {
+      "chars": 79095,
+      "lines": 2820
+    },
+    "sveltekit_3_5_official_docs.md": {
+      "chars": 196666,
+      "lines": 6659
+    },
+    "svelte_and_kit_core_apis_docs.md": {
+      "chars": 112822,
+      "lines": 3700
+    }
+  }
+}

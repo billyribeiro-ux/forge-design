@@ -1,0 +1,65 @@
+{
+  "schema": "forge-design-v9-stage1-salvage-v1",
+  "elapsed_s": 242.27,
+  "raw_candidates": 1947,
+  "v8_gold_dedup": {
+    "input_rows": 410,
+    "input_code_rows": 410,
+    "unique_code_clusters": 20,
+    "kept_rows": 20,
+    "kept_code_rows": 20,
+    "clone_ratio": 1.0
+  },
+  "a2_dedup": {
+    "input_rows": 84,
+    "input_code_rows": 84,
+    "unique_code_clusters": 46,
+    "kept_rows": 46,
+    "kept_code_rows": 46,
+    "clone_ratio": 1.0
+  },
+  "cross_pool_dedup": {
+    "input_rows": 1947,
+    "input_code_rows": 1937,
+    "unique_code_clusters": 585,
+    "kept_rows": 595,
+    "kept_code_rows": 585,
+    "clone_ratio": 1.0
+  },
+  "drop_reasons_pre_compile": {
+    "hard_ban:ban_slop_brands": 4,
+    "hard_ban:ban_ts_escapes": 7,
+    "hard_ban:ban_svelte4": 2,
+    "hard_ban:ban_legacy_kit": 2
+  },
+  "sandbox_v2_verified_attempted": 365,
+  "sandbox_v2_passed": 279,
+  "sandbox_v2_failed_by_stage": {
+    "svelte_check": 73,
+    "oxlint": 12,
+    "vp_build": 1
+  },
+  "non_svelte_code_studies_admitted": 215,
+  "total_admitted": 494,
+  "by_source": {
+    "salvaged_dec3_motion": 35,
+    "salvaged_studio_drops": 139,
+    "salvaged_inbox_studio_drops": 32,
+    "salvaged_v8_gold_37": 20,
+    "salvaged_v3_motion_v2": 34,
+    "salvaged_v3_builtins": 21,
+    "salvaged_merged_d9_unique": 13,
+    "salvaged_merged_sft": 14,
+    "salvaged_v3_clean": 186
+  },
+  "by_bucket": {
+    "motion_webgl": 299,
+    "enterprise_editorial": 96,
+    "sveltekit_core": 99
+  },
+  "by_interaction_mode": {
+    "agentic_tool_loop": 329,
+    "single_shot": 165
+  },
+  "output_path": "/Users/billyribeiro/forge-design-27b/data/release_v9/stage1_salvaged.jsonl"
+}

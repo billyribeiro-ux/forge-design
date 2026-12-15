@@ -1,0 +1,74 @@
+{
+  "wave": "wave0_hardened_v2",
+  "status": "PASSED",
+  "generated_at": "2026-11-30T02:17:15.690177+00:00",
+  "cu_spent": 0.0,
+  "audit_defects_closed": {
+    "p0_critical": 10,
+    "p1_high": 6,
+    "p2_polish": 4,
+    "total_closed": 20,
+    "waivers": 0
+  },
+  "workspace_hygiene": {
+    "pycache_count": 0,
+    "tmp_leftovers": 0,
+    "sandbox_node_modules_dangling_symlinks": 0
+  },
+  "verified_png_dimensions": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile_dsf2": [
+      780,
+      1688
+    ],
+    "contact_sheet_2x3": [
+      1200,
+      675
+    ]
+  },
+  "neural_embedder": {
+    "model": "Xenova/dinov2-small",
+    "runtime": "onnxruntime_cpu",
+    "embedding_dim": 768,
+    "max_intra_cosine": 0.88,
+    "max_slop_cosine": 0.84
+  },
+  "slop_centroid_bank": {
+    "total": 50,
+    "dark": 25,
+    "light": 25
+  },
+  "arena_briefs_count": 20,
+  "benchmark_entries_indexed_by_leakage_firewall": 439,
+  "frozen_files_sha256": {
+    "IMPLEMENTATION_PLAN.md": "564d2f555cdcbdf35a710b0ff257ff5c192304a9656e853fe7f32f578cb8ec97",
+    "DESIGN_CONTRACT.json": "0458db3712dc5fdb723743a337f44a125ac9501dce5bde9d8ce8fe02966cfbce",
+    "config/aesthetic_worlds_30.json": "d7af110d92e9b465c78c9ab3fe32bc4ce540342708fdfdd3c98c931db3c7e8cb",
+    "config/layout_topologies_18.json": "d7f47c70d9cd98f824ed6a24d8c8aa9950375f6efdedcd2624b215856aa405ea",
+    "config/library_tiers.json": "2a248cede500ce906285adf9f40e62c5f010982560e44e9b559fe9d26b7a4ca1",
+    "config/seed_matrix_generator.py": "37b12c6346231d909d182f7595a8a0e38e4493a274f670d8e3df0a695b73eee4",
+    "sandbox_v2/package.json": "a13fa6c4c7169c03e53edda3a51c9d89d70ddd68a8c64d82199f449b05a662dd",
+    "sandbox_v2/tsconfig.json": "34719a953e0c8ad8d2a6372e9f8290eff2080c2371fbde8822cf3ec0d0c50477",
+    "sandbox_v2/vite.config.ts": "7b092fa42028bca402c3a0ec009ee6d795cac845bacf6b2ea260aa44e1429f6f",
+    "sandbox_v2/index.html": "10ca671576d58c748ea43c725d54397c4ddc8fd42a8bf5e07ac30dcf367f5b28",
+    "verifiers/design_hygiene_gate.py": "7f23be36bfe01c571e9ac959490abbaa213dfee7cf8299bcee6dcc5d689df79a",
+    "verifiers/visual_kinematics_verifier.py": "27f260d5bdcb841688a119b670e4140c06f25592a3850d293fd54a0a5044a186",
+    "verifiers/diversity_firewall.py": "ae90c9b27ac7503fbbe6b3461c71c7228abec92aafb16d2250991a93212623b6",
+    "verifiers/leakage_firewall.py": "3ea281550c9c8c9040bac1e990871b1996bdba8b4dddd6fa975c429961b30409",
+    "verifiers/test_verifiers.py": "d9123c31d11b435d98fd5087c27ecafb7749c185d12155d0f5a47fd7729b5a4f",
+    "evals/arena_briefs_20.jsonl": "7fdcc6ea206e4cf4c29509bf6e93f8f5e67aa0e3dea37f67d70a4ddf1f585efb",
+    "data/slop_centroid_bank/build_slop_centroid_bank.py": "59d087d9de452353462c0988d16523a6e79eb29632d7ff1ee551b3a3421db265",
+    "data/slop_centroid_bank/slop_centroids.json": "57a0ae2305ae681bfc10f8f8ab615c56fd8ae0faad6958f1032a4f63ff59e7f4"
+  },
+  "regression_suite": {
+    "positive_studio_canaries_passed": 5,
+    "attack2_chromium_negatives_caught": 8,
+    "attack3_hygiene_negatives_caught": 11,
+    "attack4_dinov2_light_separation_and_slop_rejection": true,
+    "attack5_arena_entity_leaks": 0,
+    "cross_prompt_visual_diversity": 0.5539
+  }
+}

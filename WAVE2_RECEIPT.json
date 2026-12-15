@@ -1,0 +1,38 @@
+{
+  "wave": "wave2_multimodal_vlm_lane_d6",
+  "status": "PASSED",
+  "generated_at": "2026-11-30T03:57:27.625897+00:00",
+  "cu_spent": 0.0,
+  "external_api_cost_usd": 0.0,
+  "elapsed_s": 905.5,
+  "total_vlm_rows": 176,
+  "tracks": {
+    "D6-A_slop_to_masterpiece_2img": 50,
+    "D6-B1_lane10_upgraded_vlm": 50,
+    "D6-B2_motion_filmstrip_3img_2x3": 36,
+    "D6-C_moodboard_to_svelte5": 40
+  },
+  "free_divpo_multimodal_seeds": 50,
+  "qwen38_pixel_parity": {
+    "factor": 32,
+    "image_token_id": 248056,
+    "mobile_dsf": 2,
+    "mobile_png_size": [
+      780,
+      1688
+    ],
+    "contact_sheet_size": [
+      1200,
+      675
+    ],
+    "max_visual_tokens_observed": 3472,
+    "budget_max_visual_tokens": 3600
+  },
+  "hygiene_audit": {
+    "sandbox_dangling_symlinks": 0,
+    "pycache_count": 0,
+    "tmp_leftovers": 0
+  },
+  "vlm_rows_sha256": "4dbeb72da4774cbafb2fa5e25def59bdda2b14c9b2fb4ffb1f77a7ece9e14132",
+  "divpo_seeds_sha256": "3b7398997e847459c6f4136705ea0e9a286a7fe512f8cc33355c5d26c2572ee0"
+}

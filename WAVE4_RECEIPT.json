@@ -1,0 +1,165 @@
+{
+  "wave": "wave4_multimodal_trainers_and_dryrun",
+  "status": "PASSED",
+  "generated_at": "2026-11-30T08:43:46.865558+00:00",
+  "cu_spent": 0.0,
+  "external_api_cost_usd": 0.0,
+  "svelte_options_strict_occurrences": 0,
+  "sft_dry_run": {
+    "mode": "sft_dry_run_cpu",
+    "status": "PASSED",
+    "cu_spent": 0.0,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "use_rslora": false,
+    "effective_scale": 2.0,
+    "visual_frozen": true,
+    "expected_vision_tensors": 333,
+    "chunk_size": 1024,
+    "optimizer": "paged_adamw_8bit",
+    "max_seq_len": 16384,
+    "manifest_train_rows": 933,
+    "manifest_valid_rows": 92,
+    "samples_verified": [
+      {
+        "id": "sk_d4_0057",
+        "is_multimodal": false,
+        "seq_len": 477,
+        "visual_tokens": 0,
+        "supervised_tokens": 356,
+        "pixel_values_shape": null,
+        "image_grid_thw": null
+      },
+      {
+        "id": "glsl_d5_0003",
+        "is_multimodal": false,
+        "seq_len": 1911,
+        "visual_tokens": 0,
+        "supervised_tokens": 793,
+        "pixel_values_shape": null,
+        "image_grid_thw": null
+      },
+      {
+        "id": "d6b_mot_0005",
+        "is_multimodal": true,
+        "seq_len": 6514,
+        "visual_tokens": 3330,
+        "supervised_tokens": 3046,
+        "pixel_values_shape": [
+          13320,
+          1536
+        ],
+        "image_grid_thw": [
+          [
+            1,
+            56,
+            90
+          ],
+          [
+            1,
+            106,
+            48
+          ],
+          [
+            1,
+            42,
+            76
+          ]
+        ]
+      },
+      {
+        "id": "d6a_elev_0049",
+        "is_multimodal": true,
+        "seq_len": 4318,
+        "visual_tokens": 2532,
+        "supervised_tokens": 1608,
+        "pixel_values_shape": [
+          10128,
+          1536
+        ],
+        "image_grid_thw": [
+          [
+            1,
+            56,
+            90
+          ],
+          [
+            1,
+            106,
+            48
+          ]
+        ]
+      }
+    ]
+  },
+  "divpo_dry_run": {
+    "mode": "divpo_dry_run_cpu",
+    "status": "PASSED",
+    "cu_spent": 0.0,
+    "lr": 8e-06,
+    "beta": 2.0,
+    "nll_weight": 0.3,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "use_rslora": false,
+    "visual_frozen": true,
+    "chunk_size": 1024,
+    "sequential_detached_pair": true,
+    "optimizer": "paged_adamw_8bit",
+    "max_seq_len": 12288,
+    "manifest_train_pairs": 324,
+    "manifest_valid_pairs": 36,
+    "samples_verified": [
+      {
+        "id": "d8_si_258",
+        "is_multimodal": false,
+        "chosen_len": 491,
+        "rejected_len": 338,
+        "visual_tokens": 0
+      },
+      {
+        "id": "d8_ag_151",
+        "is_multimodal": false,
+        "chosen_len": 2452,
+        "rejected_len": 2496,
+        "visual_tokens": 0
+      },
+      {
+        "id": "d8_mm_d6a_015",
+        "is_multimodal": true,
+        "chosen_len": 5714,
+        "rejected_len": 5105,
+        "visual_tokens": 2532
+      },
+      {
+        "id": "d8_mm_d6c_002",
+        "is_multimodal": true,
+        "chosen_len": 5168,
+        "rejected_len": 4100,
+        "visual_tokens": 1260
+      }
+    ]
+  },
+  "fail_closed_negative_probes": {
+    "sft_rslora": 1,
+    "sft_unfreeze_visual": 1,
+    "divpo_rslora": 1,
+    "divpo_unfreeze_visual": 1,
+    "sft_tampered_manifest": 1,
+    "divpo_tampered_manifest": 1
+  },
+  "vision_freeze_unit_test_333": true,
+  "hygiene_audit": {
+    "sandbox_dangling_symlinks": 0,
+    "pycache_count": 0,
+    "tmp_leftovers": 0
+  },
+  "trainer_files_sha256": {
+    "DESIGN_CONTRACT.json": "489e3203e7e70dac2a97a413a44081aa1afbc68613442e973e3dbc3632f86821",
+    "trainer/vlm_trajectory_format.py": "d5a224428e5b996ece53dc4364dab1c77924fb38173d13fe1a111f6e5f4ca500",
+    "trainer/train_design_27b_sft.py": "c5cd4aabf6af8cfaffbab712051e2425f49c4e504b6c7952af4389df6a819bb7",
+    "trainer/train_design_27b_divpo.py": "7a02bf705916b0707d7da8857739118eada3ea68425a9e66d6d4167c97360c0b",
+    "trainer/setup_colab.sh": "545b2b706469cbf9fe6a8be74bae96435c8d88004125b54ae49e575d62b2148e",
+    "trainer/test_trainers.py": "ad6718028489edd9a3187676198ce40df2d5c10607ac16e853ba62508dc4e804"
+  }
+}

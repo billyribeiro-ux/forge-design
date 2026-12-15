@@ -1,0 +1,210 @@
+List of available Svelte documentation sections with their intended use cases. The "use_cases" field describes WHEN each section would be useful - analyze these carefully to determine which sections match the user's query:
+
+- title: Overview, use_cases: ai tools setup, using ai assistants with svelte, agent-based development, ai code generation, llm integration with svelte projects, path: ai/overview
+- title: AGENTS.md, use_cases: ai agent setup, mcp server configuration, ai-assisted development, agent tool integration, claude code setup, gemini setup, path: ai/instructions
+- title: Overview, use_cases: ai-assisted coding, llm code generation, claude integration, copilot setup, automated svelte development, code analysis tools, path: ai/mcp
+- title: Local setup, use_cases: ai-assisted development, mcp server setup, claude integration, cursor setup, vs code configuration, copilot integration, ai coding tools, path: ai/local-setup
+- title: Remote setup, use_cases: ai coding assistants, claude, cursor, copilot, vs code, mcp server setup, ai-assisted development, code generation tools, path: ai/remote-setup
+- title: Tools, use_cases: ai development, llm integration, code generation tools, chatbot features, ai-assisted coding, automated code analysis, testing generated code, path: ai/tools
+- title: Resources, use_cases: mcp server setup, ai-assisted development, llm integration, documentation embedding, automated code generation, path: ai/resources
+- title: Prompts, use_cases: ai agent workflows, llm integration, mcp server usage, ai-assisted development, automated svelte coding, ai code generation, path: ai/prompts
+- title: CLI, use_cases: ai agents, automation scripts, cli tools, documentation lookup, code migration, svelte 4 to 5 upgrade, quick reference checks, programmatic doc access, path: ai/cli
+- title: Overview, use_cases: ai-assisted development, using ai coding tools, claude/copilot plugins, debugging ai-generated code, improving ai code quality, path: ai/skills
+- title: Overview, use_cases: ai agent development, llm integration, code generation tools, automated svelte editing, ai-powered development workflows, path: ai/subagent
+- title: Claude Code, use_cases: ai-assisted development, using claude code, llm code generation, automated svelte coding, ai pair programming, path: ai/claude-plugin
+- title: OpenCode, use_cases: opencode integration, ai-assisted development, svelte tooling setup, configuring development environment, mcp servers, ai agents for svelte, path: ai/opencode-plugin
+- title: Cursor, use_cases: ai-assisted development, cursor ide setup, svelte tooling, code generation with ai, project automation, path: ai/cursor-plugin
+- title: GitHub Copilot CLI, use_cases: ai-assisted development, github copilot integration, llm code generation, vs code setup, automated svelte coding, ai pair programming, path: ai/copilot-plugin
+- title: Codex CLI, use_cases: ai-assisted development, llm code generation, codex cli setup, automated svelte coding, ai agent integration, path: ai/codex-plugin
+- title: Pi, use_cases: use title and path to estimate use case, path: ai/pi-plugin
+- title: Overview, use_cases: project setup, creating new svelte apps, scaffolding, cli tools, initializing projects, development workflow, path: cli/overview
+- title: Frequently asked questions, use_cases: project setup, initializing new svelte projects, troubleshooting cli installation, package manager configuration, path: cli/faq
+- title: sv create, use_cases: project setup, starting new sveltekit project, initializing app, creating library, building addon, playground import, path: cli/sv-create
+- title: sv add, use_cases: adding features, integrating tools, setting up linting, adding auth, database setup, styling setup, testing setup, deployment adapters, markdown support, internationalization, path: cli/sv-add
+- title: sv check, use_cases: ci/cd pipelines, code quality checks, error detection, typescript validation, accessibility audits, pre-commit hooks, continuous integration, automated testing, path: cli/sv-check
+- title: sv migrate, use_cases: upgrading svelte versions, migrating sveltekit projects, updating dependencies, version migration, codebase modernization, path: cli/sv-migrate
+- title: ai-tools, use_cases: ai-assisted development, llm code generation, claude integration, cursor setup, ai coding tools, project setup with ai, path: cli/ai-tools
+- title: better-auth, use_cases: authentication, login systems, user management, registration, oauth integration, email/password auth, github login, database setup, path: cli/better-auth
+- title: drizzle, use_cases: database setup, sql queries, orm integration, data modeling, postgresql, mysql, sqlite, server-side data access, database migrations, type-safe queries, path: cli/drizzle
+- title: enhanced-img, use_cases: image optimization, responsive images, performance, photo galleries, content-heavy sites, reducing bundle size, lazy loading images, path: cli/enhanced-img
+- title: devtools, use_cases: use title and path to estimate use case, path: cli/devtools
+- title: eslint, use_cases: code quality, linting, error detection, project setup, code standards, team collaboration, typescript projects, path: cli/eslint
+- title: experimental, use_cases: experimental features, async components, remote functions, forked preloading, testing new svelte features, early adoption, path: cli/experimental
+- title: mdsvex, use_cases: blog, content sites, markdown rendering, documentation sites, technical writing, cms integration, path: cli/mdsvex
+- title: paraglide, use_cases: internationalization, multi-language sites, i18n, translation, localization, language switching, global apps, path: cli/paraglide
+- title: playwright, use_cases: browser testing, e2e testing, integration testing, test automation, quality assurance, ci/cd pipelines, testing user flows, path: cli/playwright
+- title: prettier, use_cases: code formatting, project setup, code style consistency, team collaboration, linting configuration, path: cli/prettier
+- title: storybook, use_cases: component development, design systems, ui library, isolated component testing, documentation, visual testing, component showcase, path: cli/storybook
+- title: sveltekit-adapter, use_cases: deployment, production builds, hosting setup, choosing deployment platform, configuring adapters, static site generation, node server, vercel, cloudflare, netlify, path: cli/sveltekit-adapter
+- title: tailwindcss, use_cases: project setup, styling, css framework, rapid prototyping, utility-first css, design systems, responsive design, modern ui development, path: cli/tailwind
+- title: vitest, use_cases: testing, unit tests, component tests, test setup, quality assurance, ci/cd pipelines, path: cli/vitest
+- title: [create your own], use_cases: creating cli addons, extending svelte tooling, custom project scaffolding, team standardization, publishing community tools, testing cli extensions, path: cli/community
+- title: sv, use_cases: creating custom addons, extending sv cli, project scaffolding tools, code generation, automated project setup, file transformations, ast manipulation, path: cli/sv
+- title: sv-utils, use_cases: codemod tools, ast manipulation, file transformation, cli tools, code generation, migration scripts, build tooling, automated refactoring, path: cli/sv-utils
+- title: Introduction, use_cases: learning sveltekit, project setup, understanding framework basics, choosing between svelte and sveltekit, getting started with full-stack apps, path: kit/introduction
+- title: Creating a project, use_cases: project setup, starting new sveltekit app, initial development environment, first-time sveltekit users, scaffolding projects, path: kit/creating-a-project
+- title: Project types, use_cases: deployment, project setup, choosing adapters, ssr vs csr vs ssg vs spa, static sites, serverless, mobile apps, desktop apps, browser extensions, pwa, offline apps, path: kit/project-types
+- title: Project structure, use_cases: project setup, understanding sveltekit structure, file organization, new project, learning sveltekit basics, configuring project files, path: kit/project-structure
+- title: Web standards, use_cases: data fetching, api routes, server endpoints, form handling, file uploads, streaming data, query parameters, authentication headers, ssr data loading, path: kit/web-standards
+- title: Routing, use_cases: routing, navigation, multi-page apps, project setup, always, file structure, dynamic routes, api endpoints, data loading, error handling, layouts, nested pages, path: kit/routing
+- title: Loading data, use_cases: data fetching, api calls, database queries, loading state, ssr data, page props, dynamic routes, authentication checks, parent data access, streaming data, path: kit/load
+- title: Form actions, use_cases: forms, user input, data submission, authentication, login systems, user registration, validation errors, progressive enhancement, path: kit/form-actions
+- title: Page options, use_cases: prerendering static sites, ssr/csr control, spa configuration, static site generation, deployment optimization, edge functions, trailing slash handling, seo optimization, path: kit/page-options
+- title: State management, use_cases: server-side rendering, ssr apps, multi-user applications, state management, authentication, data persistence, load functions, context api, navigation state, reactive data, path: kit/state-management
+- title: Remote functions, use_cases: remote functions, server-client communication, data fetching, forms, mutations, type-safe api, database queries, real-time data, server-only code, authentication, path: kit/remote-functions
+- title: Environment variables, use_cases: api keys, secrets management, configuration, analytics integration, feature flags, deployment, environment-specific settings, third-party services, path: kit/environment-variables
+- title: Building your app, use_cases: deployment, production builds, adapters, build process, preview production app, conditional code execution during build, path: kit/building-your-app
+- title: Adapters, use_cases: deployment, production builds, hosting setup, choosing deployment platform, configuring adapters, path: kit/adapters
+- title: Zero-config deployments, use_cases: deployment, production builds, hosting setup, choosing deployment platform, ci/cd configuration, path: kit/adapter-auto
+- title: Node servers, use_cases: deployment, production builds, node server, hosting setup, reverse proxy, environment variables, custom server, docker, systemd, path: kit/adapter-node
+- title: Bun servers, use_cases: deployment, production builds, bun runtime, hosting setup, server configuration, standalone server, path: kit/adapter-bun
+- title: Static site generation, use_cases: static site generation, ssg, prerendering, deployment to static hosts, github pages, spa mode, zero-config hosting, path: kit/adapter-static
+- title: Single-page apps, use_cases: spa mode, single-page apps, client-only rendering, static hosting, mobile app wrappers, no server-side logic, adapter-static setup, fallback pages, path: kit/single-page-apps
+- title: Cloudflare, use_cases: deployment, cloudflare workers, cloudflare pages, hosting setup, production builds, serverless deployment, edge computing, path: kit/adapter-cloudflare
+- title: Cloudflare Workers, use_cases: deploying to cloudflare workers, cloudflare workers sites deployment, legacy cloudflare adapter, wrangler configuration, cloudflare platform bindings, path: kit/adapter-cloudflare-workers
+- title: Netlify, use_cases: deployment, netlify hosting, production builds, serverless functions, edge functions, static site generation, prerendering, forms, redirects, headers, path: kit/adapter-netlify
+- title: Vercel, use_cases: deployment, vercel hosting, production builds, serverless functions, isr, image optimization, environment variables, vercel-specific configuration, path: kit/adapter-vercel
+- title: Writing adapters, use_cases: custom deployment, building adapters, platform integration, advanced sveltekit configuration, hosting on unsupported platforms, path: kit/writing-adapters
+- title: Advanced routing, use_cases: advanced routing, dynamic routes, file viewers, nested paths, custom 404 pages, route parameters, url validation, route matching, complex navigation structures, path: kit/advanced-routing
+- title: Hooks, use_cases: server middleware, request interception, authentication, logging, error tracking, custom headers, api proxying, database initialization, url rewriting, internationalization, path: kit/hooks
+- title: Errors, use_cases: error handling, 404 pages, 500 errors, custom error pages, logging errors, error boundaries, handleerror hook, production error tracking, path: kit/errors
+- title: Link options, use_cases: navigation, routing, multi-page apps, performance optimization, preloading, link behavior, external links, scroll management, focus management, search forms, path: kit/link-options
+- title: Service workers, use_cases: offline support, pwa, caching strategies, performance optimization, precaching assets, network resilience, progressive web apps, path: kit/service-workers
+- title: Server-only modules, use_cases: api keys, environment variables, sensitive data protection, backend security, server-side utilities, file system access, configuration management, path: kit/server-only-modules
+- title: Snapshots, use_cases: forms, user input, preserving form data, navigation state, multi-step forms, comment systems, draft content, scroll position, session recovery, path: kit/snapshots
+- title: Page state & shallow routing, use_cases: modals, dialogs, overlays, photo galleries, lightboxes, mobile-friendly navigation, history management, url state synchronization, path: kit/shallow-routing
+- title: Observability, use_cases: performance monitoring, debugging, observability, production troubleshooting, request tracing, load function analysis, form action debugging, api endpoint monitoring, path: kit/observability
+- title: Packaging, use_cases: building component libraries, publishing npm packages, creating reusable svelte components, library development, package distribution, path: kit/packaging
+- title: Auth, use_cases: authentication, login systems, user management, session handling, jwt tokens, protected routes, user credentials, path: kit/auth
+- title: Performance, use_cases: performance optimization, slow loading pages, production deployment, debugging speed issues, asset optimization, code splitting, reducing bundle size, path: kit/performance
+- title: Icons, use_cases: icons, ui design, css frameworks, tailwind, unocss, vite optimization, dependency management, path: kit/icons
+- title: Images, use_cases: image optimization, performance, responsive images, hero images, product photos, galleries, cms content, cdn integration, build setup, path: kit/images
+- title: Accessibility, use_cases: always, screen reader support, keyboard navigation, multi-page apps, internationalization, multilingual sites, client-side routing, path: kit/accessibility
+- title: SEO, use_cases: seo optimization, search engine ranking, content sites, blogs, e-commerce, public-facing websites, sitemap generation, meta tags setup, performance optimization, path: kit/seo
+- title: Frequently asked questions, use_cases: troubleshooting package imports, library compatibility issues, including external dependencies, vite configuration, cors and api proxies, middleware setup, client-side only code, path: kit/faq
+- title: Integrations, use_cases: project setup, css preprocessors, typescript configuration, sass/scss/less/stylus, adding integrations, tooling setup, path: kit/integrations
+- title: Breakpoint Debugging, use_cases: debugging, breakpoints, development workflow, troubleshooting issues, vscode setup, ide configuration, inspecting code execution, path: kit/debugging
+- title: Migrating to SvelteKit v2, use_cases: migration, upgrading from sveltekit 1 to 2, breaking changes, version updates, path: kit/migrating-to-sveltekit-2
+- title: Migrating to SvelteKit v3, use_cases: DO NOT READ IN GREENFIELD v3 PROJECTS, upgrading to sveltekit 3, migration from sveltekit 2, breaking changes, dependency updates, configuration changes, modernizing existing projects, path: kit/migrating-to-sveltekit-3
+- title: Additional resources, use_cases: troubleshooting, getting help, learning from examples, project templates, common issues, starting new projects, finding solutions, path: kit/additional-resources
+- title: Glossary, use_cases: rendering configuration, performance optimization, deployment strategy, seo requirements, static sites, progressive web apps, understanding sveltekit architecture, path: kit/glossary
+- title: @sveltejs/kit, use_cases: forms, form validation, error handling, authentication, data submission, user input, server actions, api endpoints, redirects, http errors, path: kit/@sveltejs-kit
+- title: @sveltejs/kit/adapter, use_cases: adapter development, custom adapters, serverless deployment, catch-all handlers, url rewriting, reroute hook implementation, path: kit/@sveltejs-kit-adapter
+- title: @sveltejs/kit/env, use_cases: environment variables, configuration, api keys, deployment setup, validation, type-safe env vars, public/private config, path: kit/@sveltejs-kit-env
+- title: @sveltejs/kit/hooks, use_cases: middleware, request interception, authentication, logging, error handling, custom headers, api proxies, request modification, path: kit/@sveltejs-kit-hooks
+- title: @sveltejs/kit/node, use_cases: node.js adapter, custom server setup, http integration, streaming files, node deployment, server configuration, path: kit/@sveltejs-kit-node
+- title: @sveltejs/kit/params, use_cases: advanced routing, custom route parameters, url validation, type-safe routing, dynamic routes with constraints, path: kit/@sveltejs-kit-params
+- title: @sveltejs/kit/vite, use_cases: project setup, vite configuration, build settings, deployment configuration, adapters, prerendering, routing setup, csp security, csrf protection, service workers, environment variables, path: kit/@sveltejs-kit-vite
+- title: $app/env, use_cases: environment detection, conditional logic, client-server differences, build-time checks, development vs production, prerendering, version tracking, path: kit/$app-env
+- title: $app/env/private, use_cases: environment variables, configuration, api keys, secrets management, deployment setup, production builds, path: kit/$app-env-private
+- title: $app/env/public, use_cases: environment variables, configuration, api keys, public config, deployment setup, environment-specific settings, path: kit/$app-env-public
+- title: $app/forms, use_cases: forms, user input, data submission, progressive enhancement, custom form handling, form validation, login systems, contact forms, path: kit/$app-forms
+- title: $app/manifest, use_cases: service workers, offline support, pwa, caching strategies, build manifest inspection, route introspection, static asset management, path: kit/$app-manifest
+- title: $app/navigation, use_cases: programmatic navigation, routing, navigation lifecycle, shallow routing, preloading, scroll handling, history management, view transitions, navigation interception, path: kit/$app-navigation
+- title: $app/paths, use_cases: static assets, image paths, file references, base path configuration, route matching, dynamic routing, url resolution, pathname handling, path: kit/$app-paths
+- title: $app/server, use_cases: remote functions, server-client communication, data fetching, forms, mutations, live queries, real-time data, validation, prerendering, batch requests, path: kit/$app-server
+- title: $app/service-worker, use_cases: service workers, offline support, pwa, caching strategies, background sync, push notifications, path: kit/$app-service-worker
+- title: $app/state, use_cases: routing, navigation, multi-page apps, loading indicators, url parameters, form actions, error handling, shallow routing, version updates, page state management, path: kit/$app-state
+- title: $app/tsconfig, use_cases: project setup, typescript configuration, type safety, service workers, module resolution, build configuration, path: kit/$app-tsconfig
+- title: $app/tsconfig/service-worker, use_cases: service worker setup, offline functionality, pwa development, caching strategies, background sync, push notifications, path: kit/$app-tsconfig-service-worker
+- title: $app/types, use_cases: type-safe routing, navigation with types, route parameters validation, api endpoints typing, static asset paths, typescript projects, path: kit/$app-types
+- title: #lib, use_cases: project setup, organizing code, importing components, code structure, module aliases, migrating from $lib to #lib, path: kit/$lib
+- title: Command Line Interface, use_cases: project setup, typescript configuration, generated types, ./$types imports, initial project configuration, path: kit/cli
+- title: Types, use_cases: typescript, type safety, route parameters, api endpoints, load functions, form actions, platform-specific context, error handling, path: kit/types
+- title: $service-worker, use_cases: service workers, pwa, offline support, caching strategies, migration from sveltekit 2, path: kit/$service-worker
+- title: $app/environment, use_cases: migration from sveltekit 2 to 3, upgrading deprecated modules, legacy code maintenance, path: kit/$app-environment
+- title: $app/stores, use_cases: migration from svelte 4, upgrading legacy stores, replacing deprecated app state stores, path: kit/$app-stores
+- title: $env/dynamic/private, use_cases: migration from sveltekit 2 to 3, upgrading deprecated features, environment variable configuration, path: kit/$env-dynamic-private
+- title: $env/dynamic/public, use_cases: migration from sveltekit 2 to 3, legacy projects, updating deprecated code, environment variable configuration, path: kit/$env-dynamic-public
+- title: $env/static/private, use_cases: migration from sveltekit 2 to 3, legacy projects, updating deprecated code, environment variable configuration, path: kit/$env-static-private
+- title: $env/static/public, use_cases: migration from sveltekit 2 to 3, legacy projects, updating deprecated code, environment variable configuration, path: kit/$env-static-public
+- title: Overview, use_cases: always, any svelte project, getting started, learning svelte basics, understanding framework fundamentals, new to svelte, path: svelte/overview
+- title: Getting started, use_cases: project setup, starting new svelte project, initial installation, choosing between sveltekit and vite, editor configuration, development environment setup, path: svelte/getting-started
+- title: .svelte files, use_cases: always, any svelte project, component creation, project setup, learning svelte basics, path: svelte/svelte-files
+- title: .svelte.js and .svelte.ts files, use_cases: shared reactive state, reusable reactive logic, state management across components, global stores, cross-module reactivity, path: svelte/svelte-js-files
+- title: What are runes?, use_cases: always, any svelte 5 project, understanding core syntax, learning svelte 5, migration from svelte 4, path: svelte/what-are-runes
+- title: $state, use_cases: always, any svelte project, core reactivity, state management, counters, forms, todo apps, interactive ui, data updates, class-based components, path: svelte/$state
+- title: $derived, use_cases: always, any svelte project, computed values, reactive calculations, derived data, real-time updates, counters, totals, filtered lists, optimistic ui, path: svelte/$derived
+- title: $effect, use_cases: canvas drawing, third-party library integration, dom manipulation, side effects, network requests, timers, intervals, reactive cleanup, path: svelte/$effect
+- title: $props, use_cases: always, any svelte project, passing data to components, component communication, reusable components, parent-child data flow, path: svelte/$props
+- title: $bindable, use_cases: bindable props, two-way data binding, parent-child communication, form components, input wrappers, shared state between components, path: svelte/$bindable
+- title: $inspect, use_cases: debugging, development, tracking state changes, troubleshooting reactivity, finding bugs, monitoring variable updates, reactive state inspection, path: svelte/$inspect
+- title: $host, use_cases: custom elements, web components, dispatching events, component library, design systems, embeddable widgets, third-party integrations, path: svelte/$host
+- title: Basic markup, use_cases: always, any svelte project, basic markup, component syntax, attributes, props, events, rendering content, path: svelte/basic-markup
+- title: {#if ...}, use_cases: always, conditional rendering, showing/hiding content, dynamic ui, user permissions, loading states, error handling, form validation, path: svelte/if
+- title: {#each ...}, use_cases: always, lists, arrays, iteration, product listings, todo apps, tables, grids, dynamic content, shopping carts, user lists, comments, feeds, path: svelte/each
+- title: {#key ...}, use_cases: animations, transitions, component reinitialization, forcing component remount, value-based ui updates, resetting component state, path: svelte/key
+- title: {#await ...}, use_cases: async data fetching, api calls, loading states, promises, error handling, lazy loading components, dynamic imports, path: svelte/await
+- title: {#snippet ...}, use_cases: reusable markup, component composition, passing content to components, tables, lists, custom layouts, avoiding code duplication, render props pattern, path: svelte/snippet
+- title: {@render ...}, use_cases: reusable ui patterns, component composition, conditional rendering, fallback content, layout components, slot alternatives, template reuse, path: svelte/@render
+- title: {@html ...}, use_cases: rendering html strings, cms content, rich text editors, markdown to html, blog posts, wysiwyg output, sanitized html injection, dynamic html content, path: svelte/@html
+- title: {@attach ...}, use_cases: tooltips, popovers, third-party integrations, dom manipulation, canvas rendering, wrapper components, reactive dom updates, element lifecycle management, path: svelte/@attach
+- title: {@const ...}, use_cases: loops, computed values in templates, derived calculations in each blocks, local variables in conditionals, path: svelte/@const
+- title: {@debug ...}, use_cases: debugging, development, troubleshooting, tracking state changes, monitoring variables, reactive data inspection, path: svelte/@debug
+- title: {let/const ...}, use_cases: computed values in markup, derived calculations, scoped variables in loops, conditional reactive state, form editing workflows, path: svelte/declaration-tags
+- title: bind:, use_cases: forms, user input, two-way data binding, interactive ui, checkboxes, radio buttons, file uploads, media players, contenteditable, component communication, path: svelte/bind
+- title: use:, use_cases: custom directives, dom manipulation, third-party library integration, tooltips, click outside, gestures, focus management, element lifecycle hooks, path: svelte/use
+- title: transition:, use_cases: animation, transitions, interactive ui, conditional rendering, modals, dropdowns, tooltips, notifications, accordions, tabs, path: svelte/transition
+- title: in: and out:, use_cases: animation, transitions, interactive ui, conditional rendering, show/hide elements, modals, dropdowns, tooltips, notifications, path: svelte/in-and-out
+- title: animate:, use_cases: sortable lists, drag and drop, reorderable items, todo lists, kanban boards, playlist editors, priority queues, animated list reordering, path: svelte/animate
+- title: style:, use_cases: dynamic styling, conditional styles, theming, dark mode, css variables, responsive design, interactive ui, style manipulation, path: svelte/style
+- title: class, use_cases: always, conditional styling, dynamic classes, tailwind css, component styling, reusable components, responsive design, path: svelte/class
+- title: await, use_cases: async data fetching, loading states, server-side rendering, form validation, data-dependent ui, preloading navigation, error boundaries, path: svelte/await-expressions
+- title: Scoped styles, use_cases: always, styling components, scoped css, component-specific styles, preventing style conflicts, animations, keyframes, path: svelte/scoped-styles
+- title: Global styles, use_cases: global styles, third-party libraries, css resets, animations, styling body/html, overriding component styles, shared keyframes, base styles, path: svelte/global-styles
+- title: Custom properties, use_cases: theming, custom styling, reusable components, design systems, dynamic colors, component libraries, ui customization, path: svelte/custom-properties
+- title: Nested <style> elements, use_cases: component styling, scoped styles, dynamic styles, conditional styling, nested style tags, custom styling logic, path: svelte/nested-style-elements
+- title: <svelte:boundary>, use_cases: error handling, loading states, async data fetching, flaky components, error boundaries, user feedback, error reporting, ssr error handling, path: svelte/svelte-boundary
+- title: <svelte:window>, use_cases: keyboard shortcuts, scroll tracking, window resize handling, online/offline detection, viewport dimensions, global event listeners, responsive layouts, path: svelte/svelte-window
+- title: <svelte:document>, use_cases: document events, visibility tracking, fullscreen detection, pointer lock, focus management, active element tracking, path: svelte/svelte-document
+- title: <svelte:body>, use_cases: mouse tracking, cursor effects, global body events, drag and drop, actions on body element, document-level interactions, path: svelte/svelte-body
+- title: <svelte:head>, use_cases: seo optimization, page titles, meta tags, social media sharing, dynamic head content, multi-page apps, blog posts, product pages, path: svelte/svelte-head
+- title: <svelte:element>, use_cases: dynamic content, cms integration, user-generated content, configurable ui, runtime element selection, flexible components, path: svelte/svelte-element
+- title: <svelte:options>, use_cases: component configuration, custom elements, web components, runes mode toggle, legacy mode, svg components, mathml components, css injection, compiler options, path: svelte/svelte-options
+- title: Stores, use_cases: shared state, cross-component data, reactive values, async data streams, manual control over updates, rxjs integration, extracting logic, path: svelte/stores
+- title: Context, use_cases: avoiding prop drilling, shared state across components, theme providers, user authentication state, configuration settings, component testing with context, path: svelte/context
+- title: Lifecycle hooks, use_cases: component initialization, cleanup tasks, timers, subscriptions, dom measurements, chat windows, autoscroll features, migration from svelte 4, path: svelte/lifecycle-hooks
+- title: Imperative component API, use_cases: project setup, client-side rendering, server-side rendering, ssr, hydration, testing, mounting components, unmounting components, cleanup, transitions on unmount, path: svelte/imperative-component-api
+- title: Hydratable data, use_cases: ssr with async data, preventing duplicate api calls during hydration, server rendering with client hydration, data fetching optimization, csp configuration, path: svelte/hydratable
+- title: Best practices, use_cases: always, any svelte project, core reactivity, state management, best practices, code optimization, performance tuning, debugging reactivity issues, path: svelte/best-practices
+- title: Testing, use_cases: testing, quality assurance, unit tests, integration tests, component tests, e2e tests, vitest setup, playwright setup, test automation, path: svelte/testing
+- title: TypeScript, use_cases: typescript setup, type safety, component props typing, generic components, wrapper components, state typing, dynamic components, dom type augmentation, path: svelte/typescript
+- title: Custom elements, use_cases: web components, custom elements, component library, design system, framework-agnostic components, reusable ui elements, embedding svelte in non-svelte apps, path: svelte/custom-elements
+- title: Browser support, use_cases: browser compatibility, legacy browser support, production deployment, client requirements, minimum version checking, polyfill decisions, path: svelte/browser-support
+- title: Svelte 4 migration guide, use_cases: upgrading svelte 3 to 4, version migration, updating dependencies, breaking changes, legacy project maintenance, path: svelte/v4-migration-guide
+- title: Svelte 5 migration guide, use_cases: migrating from svelte 4 to 5, upgrading projects, learning svelte 5 syntax changes, runes migration, event handler updates, path: svelte/v5-migration-guide
+- title: Custom renderers, use_cases: use title and path to estimate use case, path: svelte/custom-renderers
+- title: Frequently asked questions, use_cases: getting started, learning svelte, beginner setup, project initialization, tooling setup, vs code configuration, formatting, documentation, testing, routing, mobile apps, troubleshooting, path: svelte/faq
+- title: svelte, use_cases: migration from svelte 4 to 5, component lifecycle hooks, context api, mounting components, event dispatchers, snippets, programmatic component instantiation, path: svelte/svelte
+- title: svelte/action, use_cases: typescript types, actions, use directive, dom manipulation, element lifecycle, custom behaviors, reusable element logic, path: svelte/svelte-action
+- title: svelte/animate, use_cases: animated lists, sortable items, drag and drop, reordering elements, todo lists, kanban boards, playlist management, smooth position transitions, path: svelte/svelte-animate
+- title: svelte/attachments, use_cases: library development, component libraries, programmatic element manipulation, migrating from actions to attachments, spreading props onto elements, path: svelte/svelte-attachments
+- title: svelte/compiler, use_cases: build tools, custom compilers, ast manipulation, preprocessors, code transformation, migration scripts, syntax parsing, custom bundlers, dev tools, path: svelte/svelte-compiler
+- title: svelte/easing, use_cases: animations, transitions, interactive ui, motion effects, smooth scrolling, modals, dropdowns, sliders, carousels, page transitions, path: svelte/svelte-easing
+- title: svelte/events, use_cases: window events, document events, global event listeners, media queries, programmatic event handling, cleanup functions, event delegation, path: svelte/svelte-events
+- title: svelte/legacy, use_cases: migration from svelte 4 to svelte 5, upgrading legacy code, event modifiers, class components, imperative component instantiation, path: svelte/svelte-legacy
+- title: svelte/motion, use_cases: animation, smooth transitions, interactive ui, sliders, drag gestures, physics-based motion, accessibility, reduced motion preferences, path: svelte/svelte-motion
+- title: svelte/reactivity/window, use_cases: responsive design, viewport tracking, scroll effects, window resize handling, online/offline detection, zoom level tracking, path: svelte/svelte-reactivity-window
+- title: svelte/reactivity, use_cases: reactive data structures, state management with maps/sets, game boards, dynamic collections, url manipulation, query params, real-time clocks, media queries, responsive design, path: svelte/svelte-reactivity
+- title: svelte/renderer, use_cases: use title and path to estimate use case, path: svelte/svelte-renderer
+- title: svelte/server, use_cases: server-side rendering, ssr, custom server setup, non-sveltekit projects, static site generation, html generation, initial page load optimization, path: svelte/svelte-server
+- title: svelte/store, use_cases: state management, shared data, reactive stores, cross-component communication, global state, data synchronization, computed values, legacy svelte projects, path: svelte/svelte-store
+- title: svelte/transition, use_cases: animations, transitions, interactive ui, modals, dropdowns, tooltips, notifications, svg animations, list items, page transitions, path: svelte/svelte-transition
+- title: Compiler errors, use_cases: animation, transitions, keyed each blocks, list animations, interactive ui, dynamic lists, path: svelte/compiler-errors
+- title: Compiler warnings, use_cases: accessibility, a11y compliance, wcag standards, screen reader support, keyboard navigation, aria attributes, semantic html, form validation, path: svelte/compiler-warnings
+- title: Runtime errors, use_cases: debugging errors, error handling, troubleshooting runtime issues, component lifecycle, state management, effects, derived values, hydration issues, path: svelte/runtime-errors
+- title: Runtime warnings, use_cases: debugging state proxies, console logging reactive values, inspecting state changes, development troubleshooting, path: svelte/runtime-warnings
+- title: Overview, use_cases: migration from svelte 3/4 to svelte 5, maintaining legacy components, understanding deprecated features, upgrading existing projects, path: svelte/legacy-overview
+- title: Reactive let/var declarations, use_cases: migration from legacy mode, understanding old svelte code, maintaining pre-svelte-5 projects, learning reactivity differences, path: svelte/legacy-let
+- title: Reactive $: statements, use_cases: legacy mode, migration from svelte 4, reactive statements, computed values, derived state, side effects, path: svelte/legacy-reactive-assignments
+- title: export let, use_cases: legacy mode, migration from svelte 4, maintaining older projects, component props, exporting component methods, path: svelte/legacy-export-let
+- title: $$props and $$restProps, use_cases: legacy mode migration, component wrappers, prop forwarding, button components, reusable ui components, spreading props to child elements, path: svelte/legacy-$$props-and-$$restProps
+- title: on:, use_cases: legacy mode, event handling, button clicks, form submission, component communication, event forwarding, custom events, interactive ui, path: svelte/legacy-on
+- title: <slot>, use_cases: legacy svelte projects, component composition, reusable components, passing content to components, migration from older svelte versions, path: svelte/legacy-slots
+- title: $$slots, use_cases: legacy mode, conditional slot rendering, optional content sections, checking if slots provided, migrating from slots to snippets, path: svelte/legacy-$$slots
+- title: <svelte:fragment>, use_cases: named slots, component composition, layout components, avoiding wrapper divs, legacy svelte projects, slot content organization, path: svelte/legacy-svelte-fragment
+- title: <svelte:component>, use_cases: dynamic components, component switching, conditional rendering, tabs, wizards, legacy mode migration, path: svelte/legacy-svelte-component
+- title: <svelte:self>, use_cases: recursive components, tree structures, nested menus, file explorers, comment threads, hierarchical data, path: svelte/legacy-svelte-self
+- title: Imperative component API, use_cases: migration from svelte 3/4 to 5, legacy component api, maintaining old projects, understanding deprecated patterns, path: svelte/legacy-component-api
+
+Carefully analyze the use_cases field for each section to identify which documentation is relevant for the user's specific query. The use_cases contain keywords for project types, features, components, and development stages. After identifying relevant sections, use the get-documentation tool with ALL relevant section titles or paths at once (can pass multiple sections as an array).

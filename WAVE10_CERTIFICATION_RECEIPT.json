@@ -1,0 +1,104 @@
+{
+  "schema": "forge-design-wave10-v1",
+  "status": "PASSED",
+  "generated_at": "2026-12-03T20:01:13.250367+00:00",
+  "cu_spent": 0,
+  "gates": {
+    "sft_count_and_unique_ids": true,
+    "divpo_count_and_unique_ids": true,
+    "unique_text_sft_prompts": true,
+    "multimodal_divpo_share": true,
+    "studio_drop_promotion": true,
+    "human_cut_divpo": true,
+    "verified_enterprise": true,
+    "verified_editorial": true,
+    "static_hygiene": true,
+    "code_verification": true,
+    "leakage_firewall": true,
+    "divpo_symmetry": true,
+    "divpo_keyboard_share": true,
+    "divpo_mobile_share": true,
+    "divpo_register_discipline": true,
+    "cpu_full_corpus": true,
+    "adoption_attach": true,
+    "adoption_container_query": true,
+    "adoption_fluid_clamp": true,
+    "adoption_all_css_primitives": true
+  },
+  "sft_rows": 1560,
+  "divpo_pairs": 571,
+  "studio_drops_merged": 128,
+  "current_promoted_drops_merged": 128,
+  "input_sha256": {
+    "data/merged_sft/train.jsonl": "9bdded10f06958ddadcc2686c5a8b21f8eebaee030be6775a86d69112ad66fcb",
+    "data/merged_sft/valid.jsonl": "981bb1bcdd12e9e67e99b0fc8f482a800de4c8ce0749238c7a23447ce93cf7b2",
+    "data/merged_divpo/train_dpo.jsonl": "98e6ebab49538a76bedde0fe4cbd9e03473b872bf09038772509b8cba731196a",
+    "data/merged_divpo/valid_dpo.jsonl": "b76895800ed032f023fac0333a0079b3f14dab884faa160241c6406f2bb667f2"
+  },
+  "arena_counts": [
+    20,
+    20
+  ],
+  "arena_sha256": [
+    "7fdcc6ea206e4cf4c29509bf6e93f8f5e67aa0e3dea37f67d70a4ddf1f585efb",
+    "cd933140c41860d56bc2cdd7644f781576fe8c981cc8e1d72e682e4a31617b53"
+  ],
+  "v1_benchmark_count": 399,
+  "leakage": {
+    "passed": true,
+    "missing_benchmark_paths": [],
+    "benchmark_entries_loaded": 439,
+    "rows_checked": 2131,
+    "leaks": [],
+    "entity_leaks": [],
+    "clones": []
+  },
+  "symmetry_net_push": {
+    "write_file": 1555,
+    "edit_file": 57,
+    "verify_browser": 355,
+    "PARALLEL_CALLS": 949,
+    "THINK_BLOCK": 1693
+  },
+  "cpu_dry_run": {
+    "status": "PASSED",
+    "sft_encoded": 1560,
+    "divpo_encoded": 571,
+    "truncations": 0,
+    "max_visual_tokens": 3330,
+    "median_length_ratio": 1.0179810278918306
+  },
+  "divpo_coverage": {
+    "register_discipline": 64,
+    "keyboard": 205,
+    "mobile": 236
+  },
+  "diagnostic_cpu_dry_run": null,
+  "sft_evidence": {
+    "renderable_count": 905,
+    "component_count": 905,
+    "stack_adoption": {
+      "attach": 789,
+      "vite_config": 777,
+      "lib_subpaths": 777,
+      "layer": 857,
+      "oklch": 827,
+      "fluid_clamp": 759,
+      "container_query": 759,
+      "all_css_primitives": 759
+    },
+    "forbidden_training_rows": {},
+    "unverified_code_rows": [],
+    "unresolved_trajectories": [],
+    "verified_by_lane": {
+      "D9": 220,
+      "D6": 256,
+      "D5": 152,
+      "D3": 116,
+      "D1": 229,
+      "D4": 111,
+      "D2": 109,
+      "D7": 18
+    }
+  }
+}

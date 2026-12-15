@@ -1,0 +1,15 @@
+{
+  "gate": "Gate 4 \u2014 forge-acp Wire Parity, cargo test & omlx.rs chat_template.jinja Replay",
+  "passed": true,
+  "tool_calling_rows_checked": 1559,
+  "acp_wire_failures": 0,
+  "sample_acp_failures": [],
+  "forge_acp_cargo_test_passed": true,
+  "omlx_multiturn_replay": {
+    "preserve_thinking_false_zero_empty_think": true,
+    "active_tool_loop_think_preserved": true,
+    "reasoning_effort_xhigh_ok": true,
+    "json_string_args_dict_normalized_ok": true
+  },
+  "chat_template_jinja_tool_render_errors": 0
+}

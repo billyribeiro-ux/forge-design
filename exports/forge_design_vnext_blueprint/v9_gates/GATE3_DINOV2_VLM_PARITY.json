@@ -1,0 +1,22 @@
+{
+  "gate": "Gate 3 \u2014 DINOv2 Diversity Firewall & 1:1 VLM Pixel Parity",
+  "passed": true,
+  "vlm_rows_checked": 206,
+  "unique_pngs": 604,
+  "reused_pngs": 0,
+  "missing_pngs": 0,
+  "bad_mobile_dims": 0,
+  "over_3600_vis_rows": 0,
+  "max_visual_tokens_per_turn": 3330,
+  "dinov2": {
+    "tested": 206,
+    "kept": 206,
+    "rejected_slop": 0,
+    "rejected_intra": 0,
+    "slop_max": 0.8303,
+    "slop_mean": 0.5998,
+    "intra_max": 0.8796,
+    "intra_mean": 0.7386,
+    "cross_prompt_diversity": 0.4956
+  }
+}

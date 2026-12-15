@@ -1,0 +1,33 @@
+{
+  "schema": "forge-design-v9-nuclear-motion-merged-v1",
+  "base_nuclear_rows": 274,
+  "added_motion_rows": 238,
+  "merged_total_rows": 512,
+  "departments_added": {
+    "01_kinetic_typography": 44,
+    "02_scroll_choreography_pinned_cinema": 44,
+    "06_svg_architectural_morph": 44,
+    "14_multiturn_repair_and_honesty": 43,
+    "09_preloaders_curtains_menus_view_transitions": 40,
+    "12_vlm_visual_critique_upgrade": 23
+  },
+  "buckets_merged": {
+    "motion_webgl": 400,
+    "enterprise_editorial": 84,
+    "sveltekit_core": 16,
+    "vlm_visual": 12
+  },
+  "tiers_added": {
+    "T2": 203,
+    "T1": 19,
+    "T3": 16
+  },
+  "compiler_pass_rate": 0.9119,
+  "compiler_fails": {
+    "tsgo": 23
+  },
+  "clone_ratio": 1.0,
+  "curated_sha256": "a0c7b1d322b766d15b5a5f18adaa492495c69c12c117c4cea7ac89209ca9c448",
+  "merged_sha256": "b23c2ec94d0f6d7be76c81d90c9260a7573dc92efe8471ae22ee38257c6909eb",
+  "elapsed_s": 41.9
+}

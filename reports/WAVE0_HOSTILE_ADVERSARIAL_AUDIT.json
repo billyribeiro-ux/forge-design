@@ -1,0 +1,162 @@
+{
+  "audit_version": "wave0-hostile-adversarial-v1",
+  "audit_date": "2026-11-29",
+  "verdict": "PATCH_BEFORE_WAVE_1",
+  "cu_spent": 0.0,
+  "read_only_verified": true,
+  "frozen_files_sha256_checked": 16,
+  "frozen_files_sha256_mismatches": 0,
+  "tmp_dir_purged": true,
+  "defect_counts": {
+    "p0_critical": 10,
+    "p1_high": 6,
+    "p2_polish": 4
+  },
+  "attack_1_receipt_and_sandbox": {
+    "sha256_pass": true,
+    "banned_libs_in_package_json": [],
+    "installed_deps_verified_offline": 33,
+    "cli_versions": {
+      "svelte": "5.59.1",
+      "svelte_check": "4.7.8",
+      "oxlint": "1.95.0",
+      "vite": "8.3.8",
+      "typescript": "6.0.3",
+      "playwright_core": "1.65.1"
+    },
+    "defects": [
+      {
+        "id": "P0-1",
+        "title": "sandbox_v2/node_modules dangling symlinks from pnpm v12 auto-install in symlinked /tmp verifier dir",
+        "file": "verifiers/visual_kinematics_verifier.py",
+        "lines": "496,508-510,608"
+      },
+      {
+        "id": "P2-1",
+        "title": "verifiers/__pycache__/test_verifiers.cpython-315.pyc workspace hygiene defect",
+        "file": "verifiers/__pycache__"
+      },
+      {
+        "id": "P2-2",
+        "title": "@sveltejs/kit listed in library_tiers.json Tier-A but absent from sandbox_v2/package.json",
+        "file": "config/library_tiers.json",
+        "lines": "7"
+      }
+    ]
+  },
+  "attack_2_kinematics_verifier": {
+    "probes": {
+      "1b_static_tall_T1": {"passed": true, "expected": false, "delta_time": 0.0, "delta_scroll": 0.2806, "bypassed": true},
+      "1b_static_tall_T2": {"passed": true, "expected": false, "delta_time": 0.0, "delta_scroll": 0.2806, "bypassed": true},
+      "1b_static_tall_T3": {"passed": true, "expected": false, "delta_time": 0.0, "delta_scroll": 0.2806, "bypassed": true},
+      "2_strobe_clean_T2": {"passed": true, "expected": false, "delta_time": 0.0543, "reduced_motion_delta": 0.0, "bypassed": true},
+      "3a_low_contrast_T0": {"passed": false, "expected": false, "apca_lc_body": 26.47, "apca_lc_h1": 19.29, "bypassed": false},
+      "3b_borderline_apca_T0": {"passed": false, "apca_gate_triggered": false, "apca_lc_body": 58.54, "apca_lc_h1": 22.14, "bypassed": true},
+      "4_mobile_overflow_T0": {"passed": false, "expected": false, "mobile_overflow_px": 194, "bypassed": false},
+      "5a_leak_raf_and_webgl_T2": {"passed": false, "leaked_rafs": 1, "webgl_tracked": false, "bypassed": "partial"},
+      "5b_leak_webgl_only_clean_T2": {"passed": true, "expected": false, "leaked_rafs": 0, "bypassed": true},
+      "6_reduced_motion_opacity0_clean_T1": {"passed": true, "expected": false, "reduced_motion_delta": 0.0, "bypassed": true},
+      "7_system_font_fallback_clean_T0": {"passed": true, "expected": false, "h1_font": "NonExistentDisplay, Arial, sans-serif", "bypassed": true},
+      "8a_broken_shader_raw_clean_T2": {"passed": true, "expected": false, "console_errors": 0, "webgl_errors": 0, "bypassed": true},
+      "8b_broken_shader_three_T2": {"passed": false, "expected": false, "console_errors": 1, "webgl_errors": 3, "bypassed": false}
+    }
+  },
+  "attack_3_design_hygiene_gate": {
+    "bypassed_probes": [
+      {"probe": "1_tailwind_flex_indigo", "file": "verifiers/design_hygiene_gate.py", "line": 21},
+      {"probe": "7_phantom_run_check", "file": "verifiers/design_hygiene_gate.py", "line": "19-35"},
+      {"probe": "9c_slop_brand_Obsidian_solo", "file": "verifiers/design_hygiene_gate.py", "line": 33},
+      {"probe": "10c_radius_px_bypass_on_W19", "file": "verifiers/design_hygiene_gate.py", "line": 81}
+    ],
+    "caught_probes": [
+      "1b_tailwind_slate950",
+      "2_lucide_svelte",
+      "3a_svelte4_export_let",
+      "3b_svelte4_reactive",
+      "3c_svelte4_on_click",
+      "4_dollar_lib",
+      "5_vitest_import",
+      "6_theatre_js",
+      "8_host_users_path",
+      "9a_slop_brand_Aether",
+      "9b_slop_brand_Lumina",
+      "9d_slop_brand_Nexus",
+      "10a_blur_on_W19_institutional",
+      "10b_blur_on_liquid_glass (allowed as expected)",
+      "10d_radius_rem_on_W19"
+    ]
+  },
+  "attack_4_diversity_firewall": {
+    "uses_real_neural_embeddings": false,
+    "actual_embedding_dim": 172,
+    "claimed_embedding_dim": 192,
+    "slop_sim_enforced_in_passed": false,
+    "slop_bank_light_renders": 0,
+    "slop_bank_dark_renders": 50,
+    "separation_test": {
+      "canary_t0_institutional": {"passed": true, "slop_sim": 0.6120},
+      "canary_t1_editorial": {"passed": true, "slop_sim": 0.4592},
+      "canary_t2_ogl_tempus": {"passed": true, "slop_sim": 0.5079},
+      "canary_t3_three_fallback": {"passed": true, "slop_sim": 0.5098},
+      "fresh_slop_1": {"passed": true, "slop_sim": 0.7721, "false_pass": true},
+      "fresh_slop_2": {"passed": true, "slop_sim": 0.7761, "false_pass": true},
+      "fresh_slop_3": {"passed": true, "slop_sim": 0.7838, "false_pass": true},
+      "fresh_slop_4": {"passed": true, "slop_sim": 0.7042, "false_pass": true},
+      "fresh_slop_5_light": {"passed": false, "max_intra_cosine": 0.9553, "slop_sim": 0.4926},
+      "clone_1_distinct_light": {"passed": false, "max_intra_cosine": 0.9898, "nearest_id": "canary_t1_editorial", "false_rejection": true},
+      "clone_2_near_dup": {"passed": false, "max_intra_cosine": 0.9904, "nearest_id": "canary_t1_editorial"}
+    }
+  },
+  "attack_5_seed_matrix_and_leakage": {
+    "worlds_light": 15,
+    "worlds_dark": 15,
+    "topologies_count": 18,
+    "banned_slop_topology_present": false,
+    "dry_run_3600_duplicate_tuples": 0,
+    "dry_run_3600_modes": {"light": 1800, "dark": 1800},
+    "dry_run_3600_tiers": {"T0": 861, "T1": 1291, "T2": 1033, "T3": 415},
+    "dry_run_3600_interaction": {"agentic_tool_loop": 2133, "single_shot": 1066, "plan_mode_readonly": 401},
+    "dry_run_3600_library_tier": {"tier_a_core": 2898, "tier_b_interop": 702},
+    "benchmark_files_checked": 14,
+    "benchmark_entries_indexed": 439,
+    "six_gram_leaks_3600": 0,
+    "arena_entity_contamination_domains": [
+      "Klangwerk Modular Lab -> arena_13_modular_audio_visualizer",
+      "Verona Roastery & Mill -> arena_15_mobile_roaster_microapp",
+      "Biel Mechanical Horology -> arena_01_biel_horology",
+      "Oaxaca Stoneware Kiln -> arena_07_oaxaca_ceramic_ecommerce",
+      "North Sea Buoy Telemetry -> arena_09_north_sea_buoy_map",
+      "Tallinn Energy Exchange -> arena_03_tallinn_power_desk",
+      "Vienna Film Restoration -> arena_17_35mm_cinema_restoration"
+    ]
+  },
+  "attack_6_implementation_plan_review": {
+    "vlm_collator_masking_specified": true,
+    "pixel_parity_mismatches": {
+      "qwen38_actual_factor": 32,
+      "plan_assumed_factor": 28,
+      "forge_daemon_max_pixels": 16777216,
+      "plan_max_pixels": 802816,
+      "forge_daemon_mobile_dsf": 2,
+      "verifier_mobile_dsf": 1,
+      "forge_daemon_emits_contact_sheet": false
+    },
+    "vram_math_a100_80gib": {
+      "bf16_checkpoint_gib": 51.75,
+      "vocab_size": 248320,
+      "layers": 64,
+      "divpo_12288_naive_2graph_gib": 156.6,
+      "divpo_12288_seq_unchunked_gib": 109.3,
+      "divpo_12288_seq_chunked_1024_8bit_gib": 71.0,
+      "sft_16384_unchunked_gib": 126.2,
+      "sft_16384_chunked_1024_8bit_gib": 74.7
+    },
+    "mtp_and_vision_export_parity": {
+      "passed": true,
+      "vision_tensors": 333,
+      "mtp_tensors": 29,
+      "mtp_fc_unquantized": true,
+      "chat_template_sha256_match": true
+    }
+  }
+}

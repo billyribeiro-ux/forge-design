@@ -1,0 +1,125 @@
+{
+  "wave": "wave1_path_b_offline_real_studio",
+  "status": "PASSED",
+  "generated_at": "2026-11-30T03:09:10.066420+00:00",
+  "cu_spent": 0.0,
+  "external_api_cost_usd": 0.0,
+  "total_rows": 778,
+  "global_leakage_audit": {
+    "passed": true,
+    "benchmark_entries_indexed": 439,
+    "leaks": 0,
+    "entity_leaks": 0
+  },
+  "hygiene_audit": {
+    "sandbox_dangling_symlinks": 0,
+    "pycache_count": 0,
+    "tmp_leftovers": 0
+  },
+  "lanes": {
+    "D1": {
+      "lane": "D1",
+      "count": 90,
+      "light": 46,
+      "dark": 44,
+      "agentic": 53,
+      "single_shot": 37,
+      "plan_mode": 0,
+      "sources": {
+        "forge_patterns": 1,
+        "studio_atlas_multiengine": 12,
+        "frontend_atlas_recipe": 77
+      },
+      "max_slop_sim": 0.7983,
+      "max_intra_sim": 0.8779,
+      "rows_sha256": "36a67560788302a48b165221547977e1f378f96eb091fd46ed05b5573c97b580"
+    },
+    "D2": {
+      "lane": "D2",
+      "count": 98,
+      "light": 50,
+      "dark": 48,
+      "agentic": 58,
+      "single_shot": 40,
+      "plan_mode": 0,
+      "sources": {
+        "studio_atlas_multiengine": 1,
+        "forge_patterns_ts": 8,
+        "frontend_atlas_recipe": 89
+      },
+      "max_slop_sim": 0.7258,
+      "max_intra_sim": 0.7608,
+      "rows_sha256": "dc7b9388461e450856506373c4ff0c11775f034a1054dbf2632f8434245643b9"
+    },
+    "D3": {
+      "lane": "D3",
+      "count": 88,
+      "light": 43,
+      "dark": 45,
+      "agentic": 58,
+      "single_shot": 30,
+      "plan_mode": 0,
+      "sources": {
+        "forge_patterns": 1,
+        "studio_atlas_multiengine": 2,
+        "forge_patterns_ts": 17,
+        "frontend_atlas_recipe": 68
+      },
+      "max_slop_sim": 0.6912,
+      "max_intra_sim": 0.7811,
+      "rows_sha256": "f752fc00e748824f1c9744589dadf9564186612cedd0a61071fda784c5cebb15"
+    },
+    "D4": {
+      "lane": "D4",
+      "count": 121,
+      "light": 63,
+      "dark": 58,
+      "agentic": 75,
+      "single_shot": 46,
+      "plan_mode": 0,
+      "sources": {
+        "legacy_curated": 15,
+        "studio_atlas_multiengine": 5,
+        "forge_patterns_ts": 6,
+        "creative_skills_corpus": 95
+      },
+      "max_slop_sim": 0.8392,
+      "max_intra_sim": 0.8755,
+      "rows_sha256": "49aebb98fdc93cfe90d9153f317711db8e4c0224793863583be304ab7d5e2010"
+    },
+    "D5": {
+      "lane": "D5",
+      "count": 165,
+      "light": 31,
+      "dark": 134,
+      "agentic": 104,
+      "single_shot": 61,
+      "plan_mode": 0,
+      "sources": {
+        "legacy_curated": 10,
+        "studio_atlas_multiengine": 15,
+        "forge_motion_corpus_glsl": 95,
+        "creative_skills_corpus": 45
+      },
+      "max_slop_sim": 0.699,
+      "max_intra_sim": 0.8788,
+      "rows_sha256": "cb3e092d920c8aa72f7ea0c78c3ce5dc0bb7e2e250fd9cfbdd6b8001d16d6eef"
+    },
+    "D7": {
+      "lane": "D7",
+      "count": 216,
+      "light": 108,
+      "dark": 108,
+      "agentic": 24,
+      "single_shot": 12,
+      "plan_mode": 180,
+      "sources": {
+        "synthesized_plan_mode": 180,
+        "sveltekit_multi_route": 36
+      },
+      "max_slop_sim": null,
+      "max_intra_sim": null,
+      "rows_sha256": "2d0208382e3d7815e469f52d6e74053a93a741dfba305a91c91ee59b6b35a0a5"
+    }
+  }
+}

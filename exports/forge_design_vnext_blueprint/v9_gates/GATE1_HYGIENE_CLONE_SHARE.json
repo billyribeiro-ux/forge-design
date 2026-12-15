@@ -1,0 +1,63 @@
+{
+  "gate": "Gate 1 \u2014 Corpus Hygiene, Clone Ratio & Source Token Share",
+  "passed": true,
+  "train_rows": 2272,
+  "valid_rows": 122,
+  "policy_failures": 0,
+  "empty_think_turns": 0,
+  "rust_leaks": 0,
+  "clone_stats": {
+    "input_rows": 2394,
+    "input_code_rows": 971,
+    "unique_code_clusters": 971,
+    "kept_rows": 2394,
+    "kept_code_rows": 971,
+    "clone_ratio": 1.0
+  },
+  "total_train_supervised_tokens": 3485263,
+  "max_source_supervised_token_share": 0.1999,
+  "source_supervised_token_shares": {
+    "salvaged_studio_drops": 0.1999,
+    "v9_netnew_sveltekit35_valibot": 0.1209,
+    "v9_netnew_acp_continuation": 0.0875,
+    "v9_netnew_t0_enterprise": 0.0856,
+    "salvaged_dec3_motion": 0.0496,
+    "v9_netnew_acp_self_repair": 0.0485,
+    "salvaged_wave1_atlas_ts_glsl": 0.0484,
+    "v9_netnew_acp_plan_mode": 0.0456,
+    "salvaged_v3_clean": 0.0433,
+    "salvaged_inbox_studio_drops": 0.0378,
+    "v9_netnew_acp_continuation_ext": 0.0349,
+    "v9_netnew_acp_self_repair_ext": 0.0264,
+    "v9_netnew_acp_plan_ext": 0.0218,
+    "salvaged_wave1_skills_multiroute": 0.0173,
+    "salvaged_v8_gold_37": 0.0171,
+    "v9_netnew_vlm_studio_1to1": 0.0156,
+    "lanes_d4_scroll_dataviz": 0.0137,
+    "salvaged_wave1_studio_atlas": 0.0114,
+    "salvaged_v3_motion_v2": 0.0106,
+    "v9_netnew_motion_webgl": 0.0105,
+    "salvaged_merged_sft": 0.0095,
+    "v9_netnew_acp_escalation": 0.0091,
+    "lanes_d5_webgl_3d": 0.009,
+    "v9_netnew_kit35_official": 0.0074,
+    "v9_netnew_svelte560_official": 0.005,
+    "v9_netnew_vlm_dec3_1to1": 0.0047,
+    "v9_netnew_acp_escalation_ext": 0.0043,
+    "salvaged_v3_builtins": 0.0037,
+    "wave1_atlas_ts_glsl": 0.0005,
+    "v9_netnew_vlm_t0_enterprise": 0.0002,
+    "v9_netnew_vlm_defect_repair": 0.0002
+  },
+  "train_bucket_counts": {
+    "motion_webgl": 725,
+    "sveltekit_core": 638,
+    "enterprise_editorial": 720,
+    "vlm_visual": 189
+  },
+  "train_interaction_modes": {
+    "agentic_tool_loop": 1388,
+    "single_shot": 529,
+    "plan_mode_readonly": 355
+  }
+}

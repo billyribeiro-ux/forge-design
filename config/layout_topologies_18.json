@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "banned_default_slop_topology": "centered_h1_subtitle_2_buttons_3_symmetric_rounded_cards",
+  "topologies": [
+    {"id": "L01_split_sticky_editorial", "name": "Split Sticky Editorial (40/60)", "summary": "Fixed typographic index/manifesto column paired with scrolling visual chapters"},
+    {"id": "L02_fullbleed_poster_index_rail", "name": "Full-Bleed Typographic Poster + Hairline Index Rail", "summary": "Oversized display headline filling viewport anchored by a 1px vertical metadata rail"},
+    {"id": "L03_horizontal_gallery_runway", "name": "Pinned Horizontal Gallery Runway", "summary": "Vertical scroll scrubbed into horizontal exhibition plates with caption counter"},
+    {"id": "L04_exposed_swiss_12col", "name": "Exposed 12-Column Swiss Hairline Grid", "summary": "Visible 1px structural rules, asymmetric 3/5/4 column offsets, crisp negative space"},
+    {"id": "L05_zero_scroll_instrument", "name": "Zero-Scroll Hardware Instrument Console", "summary": "100dvh viewport-locked multi-pane tactile workstation with live readouts and controls"},
+    {"id": "L06_scrollytelling_chapter_book", "name": "Scrollytelling Documentary Chapter Book", "summary": "Sticky full-bleed stage (OGL/Canvas/Map/Chart) driven by floating narrative markers"},
+    {"id": "L07_spatial_infinite_canvas", "name": "Zoomable / Pannable Spatial Moodboard Canvas", "summary": "Interactive 2D spatial viewport with inertia pan/zoom, minimap, and inspector drawer"},
+    {"id": "L08_overlapping_monograph_spread", "name": "Overlapping Magazine Monograph Spread", "summary": "Editorial subgrid with deliberate image-over-type overlap, pull quotes, and folio numbers"},
+    {"id": "L09_index_table_studio_archive", "name": "Index-Table-First Studio Archive", "summary": "High-density sortable hairline row archive with hover-preview floating plate"},
+    {"id": "L10_command_palette_workspace", "name": "Dense Multi-Pane Workspace + Command Palette", "summary": "Keyboard-first resizable split panes, tabular telemetry, slide-over detail sheet"},
+    {"id": "L11_split_viewport_curtain", "name": "Dual-Half Split Viewport Curtain", "summary": "50/50 contrasting surface/media halves that counter-scroll or morph via Flip"},
+    {"id": "L12_radial_orbital_showcase", "name": "Centered 3D / Shader Stage + Perimeter HUD", "summary": "Full-bleed interactive WebGL/TSL sculpture framed by corner telemetry & chapter ticks"},
+    {"id": "L13_bento_asymmetric_editorial", "name": "Asymmetric Subgrid Bento (Non-Uniform Ratios)", "summary": "Irregular 5:3 / 2:4 / 1:1 hairline-bordered editorial cells with distinct visual roles"},
+    {"id": "L14_ticker_manifesto_dossier", "name": "Kinetic Display Ribbon + Structured Dossier", "summary": "Oversized typographic marquee/header transitioning into a tight technical spec sheet"},
+    {"id": "L15_vertical_timeline_chronicle", "name": "Annotated Chronological Axis", "summary": "Left-offset year/timestamp spine with staggered media plates and scroll-linked progress"},
+    {"id": "L16_mobile_first_sheet_app", "name": "Tactile Mobile-First Micro-App + Bottom Sheet", "summary": "Thumb-zone navigation, spring-physics bottom sheets, gesture-ready card deck"},
+    {"id": "L17_cartographic_split_explorer", "name": "Full-Bleed Cartographic / Dataviz Stage + Floating Filter Rail", "summary": "Live MapLibre/Deck.gl or D3 canvas with collapsible glass/solid control drawer"},
+    {"id": "L18_multi_route_folio_shell", "name": "Multi-Route Persistent Shell + View Transitions", "summary": "Shared +layout.svelte chrome and persistent OGL/audio layer across 3+ SvelteKit routes"}
+  ]
+}

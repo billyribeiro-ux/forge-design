@@ -1,0 +1,68 @@
+{
+  "schema": "forge-design-v9-rlvr-v1",
+  "init_adapter_dir": "exports/release_v9_run/v10_verified_ep2_g4/sft_ep0_75",
+  "pairs_count": 85,
+  "anchors_count": 32,
+  "hyperparams": {
+    "lr": 2e-06,
+    "epochs": 1,
+    "beta": 0.5,
+    "nll_weight": 1.0,
+    "anchor_weight": 0.5,
+    "grad_accum": 4
+  },
+  "saved_slots": [
+    "rlvr_ep0_25",
+    "rlvr_ep0_50",
+    "rlvr_ep0_75",
+    "rlvr_ep1_00"
+  ],
+  "vision_sha256": "bc9259d14a2906f27ef70bca65d1da97040db2887070afa14301b2a1d7d4e30b",
+  "mean_margin": 0.00307,
+  "mean_win_rate": 0.9412,
+  "pre_buckets": {
+    "enterprise_editorial": 0.34798,
+    "motion_webgl": 0.35704,
+    "sveltekit_core": 0.5375,
+    "vlm_visual": 1.05073
+  },
+  "post_buckets": {
+    "enterprise_editorial": 0.34475,
+    "motion_webgl": 0.35225,
+    "sveltekit_core": 0.53748,
+    "vlm_visual": 0.98813
+  },
+  "post_sft_buckets": {
+    "enterprise_editorial": 0.34475,
+    "motion_webgl": 0.35225,
+    "sveltekit_core": 0.53748,
+    "vlm_visual": 0.98813
+  },
+  "bucket_deltas": {
+    "enterprise_editorial": -0.00323,
+    "motion_webgl": -0.00479,
+    "sveltekit_core": -2e-05,
+    "vlm_visual": -0.0626
+  },
+  "max_bucket_delta": -2e-05,
+  "sft_bucket_non_regression": true,
+  "post_stats": {
+    "enterprise_editorial": {
+      "rows": 8,
+      "tokens": 18820
+    },
+    "motion_webgl": {
+      "rows": 8,
+      "tokens": 23383
+    },
+    "sveltekit_core": {
+      "rows": 8,
+      "tokens": 8194
+    },
+    "vlm_visual": {
+      "rows": 8,
+      "tokens": 3260
+    }
+  },
+  "elapsed_s": 954.52
+}

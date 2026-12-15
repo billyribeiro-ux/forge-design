@@ -1,0 +1,16 @@
+{
+  "gate": "Gate 5 \u2014 4-Benchmark Entity + 6-Gram + 5-Gram Leakage Firewall",
+  "passed": true,
+  "benchmarks_loaded": {
+    "/Users/billyribeiro/forge-design-27b/evals/canary_10.jsonl": 10,
+    "/Users/billyribeiro/forge-design-27b/evals/arena_briefs_20.jsonl": 20,
+    "/Users/billyribeiro/forge-design-27b/evals/arena_enterprise_20.jsonl": 20,
+    "/Users/billyribeiro/forge-27b-v1/v1_1/evals/benchmarks/motion_filmstrip_bench_20.jsonl": 20
+  },
+  "benchmark_entries_loaded": 70,
+  "rows_checked": 2394,
+  "entity_leaks": 0,
+  "six_gram_leaks_ge_055": 0,
+  "max_5gram_jaccard": 0.0562,
+  "exact_prompt_matches": 0
+}

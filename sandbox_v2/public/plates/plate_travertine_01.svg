@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Architectural travertine study">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8dfd2"/>
+      <stop offset="55%" stop-color="#cfc1ae"/>
+      <stop offset="100%" stop-color="#a8957c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="72%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#fff8ec" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#b99c78" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <rect width="1200" height="900" fill="url(#sun)"/>
+  <path d="M0 640 L480 390 L760 510 L1200 280 L1200 900 L0 900 Z" fill="#8b765f" opacity="0.42"/>
+  <path d="M180 900 L180 260 L540 260 L540 900 Z" fill="#f3ede3" opacity="0.72"/>
+  <path d="M540 260 L660 330 L660 900 L540 900 Z" fill="#6d5b49" opacity="0.58"/>
+  <circle cx="880" cy="240" r="110" fill="none" stroke="#2c241d" stroke-width="1.5" opacity="0.4"/>
+  <line x1="80" y1="780" x2="1120" y2="780" stroke="#2c241d" stroke-width="1.25" opacity="0.45"/>
+</svg>

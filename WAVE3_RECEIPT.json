@@ -1,0 +1,97 @@
+{
+  "wave": "wave3_divpo_and_stratified_merge",
+  "status": "PASSED",
+  "generated_at": "2026-11-30T08:23:10.629566+00:00",
+  "cu_spent": 0.0,
+  "external_api_cost_usd": 0.0,
+  "elapsed_s": 16.1,
+  "sft_summary": {
+    "manifest_version": "forge-design-27b-sft-v1",
+    "generated_at": "2026-11-30T08:23:10.290065+00:00",
+    "total_rows": 1025,
+    "train_rows": 933,
+    "valid_rows": 92,
+    "text_agentic_rows": 849,
+    "multimodal_vlm_rows": 176,
+    "multimodal_share_pct": 17.17,
+    "studio_drops_included": 47,
+    "greenfield_sveltekit34_ts7_included": 30,
+    "lane_counts": {
+      "D1": 137,
+      "D2": 98,
+      "D3": 88,
+      "D4": 117,
+      "D5": 164,
+      "D7": 245,
+      "D6": 176
+    },
+    "max_seq_len_contract": 16384,
+    "max_tokens_observed": 13750,
+    "truncations": 0,
+    "duplicate_prompts": 0,
+    "train_sha256": "139ac8a4ddc4b365ca283e9b34684816504af14623eae0eca7566091a4d1ba3d",
+    "valid_sha256": "e4de4a37ff64bacde5168bbd875feded6031e17839c6b2848d5d6cbb99fc4cfb"
+  },
+  "divpo_summary": {
+    "manifest_version": "forge-design-27b-divpo-v1",
+    "generated_at": "2026-11-30T08:23:10.290386+00:00",
+    "total_pairs": 360,
+    "train_pairs": 324,
+    "valid_pairs": 36,
+    "multimodal_pairs": 100,
+    "multimodal_share_pct": 27.78,
+    "max_seq_len_contract": 12288,
+    "max_chosen_tokens_observed": 8036,
+    "max_rejected_tokens_observed": 7505,
+    "truncations": 0,
+    "median_chosen_rejected_length_ratio": 1.1459,
+    "symmetry_gate_passed": true,
+    "train_dpo_sha256": "de54f439eb925ee4b55a1805438c74b3c17463d0b2b38669bf921a9f31319a36",
+    "valid_dpo_sha256": "0673786a4673426fabd7bf237222e2e833c6aace51727c231aa3a3e234f677c3",
+    "lane_d8_sha256": "063f549de8a02ff0091f8b9651b681dcad63b584ea4967f36c68eb5b69cc1942"
+  },
+  "symmetry_gate_table": {
+    "edit_file": {
+      "chosen": 48,
+      "rejected": 0,
+      "net_gradient_push": 48,
+      "passed": true
+    },
+    "write_file": {
+      "chosen": 255,
+      "rejected": 0,
+      "net_gradient_push": 255,
+      "passed": true
+    },
+    "PARALLEL_CALLS": {
+      "chosen": 410,
+      "rejected": 0,
+      "net_gradient_push": 410,
+      "passed": true
+    },
+    "verify_browser": {
+      "chosen": 190,
+      "rejected": 0,
+      "net_gradient_push": 190,
+      "passed": true
+    },
+    "THINK_BLOCK": {
+      "chosen": 978,
+      "rejected": 0,
+      "net_gradient_push": 978,
+      "passed": true
+    }
+  },
+  "global_leakage_audit": {
+    "passed": true,
+    "benchmark_entries_indexed": 439,
+    "sft_leaks": 0,
+    "divpo_leaks": 0,
+    "entity_leaks": 0
+  },
+  "hygiene_audit": {
+    "sandbox_dangling_symlinks": 0,
+    "pycache_count": 0,
+    "tmp_leftovers": 0
+  }
+}

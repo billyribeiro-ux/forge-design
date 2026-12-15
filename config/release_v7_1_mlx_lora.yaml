@@ -1,0 +1,45 @@
+# Forge-Design-27B release_v7.1 — 100% Local Apple Silicon MLX QLoRA Config ($0.00 Cloud Spend)
+model: "/Users/billyribeiro/models/forge-design-27b-v7-6bit-mtp-vision"
+train: true
+fine_tune_type: "lora"
+optimizer: "adamw"
+data: "/Users/billyribeiro/forge-design-27b/data/release_v7_1/mlx_chunked_1024"
+seed: 20261208
+
+# Surgical LM-only LoRA (qwen3_5.Model excludes vision_tower & mtp by construction; 0 vision / 0 MTP keys)
+num_layers: 16
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.05
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "linear_attn.in_proj_qkv"
+    - "linear_attn.in_proj_z"
+    - "linear_attn.out_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"
+
+batch_size: 1
+grad_accumulation_steps: 2
+iters: 180
+val_batches: 8
+learning_rate: 1.5e-5
+lr_schedule:
+  name: "cosine_decay"
+  warmup: 15
+  warmup_init: 1.0e-6
+  arguments: [1.5e-5, 180, 1.5e-6]
+
+steps_per_report: 5
+steps_per_eval: 25
+save_every: 45
+max_seq_length: 1024
+mask_prompt: false
+grad_checkpoint: true
+clear_cache_threshold: 4096
+adapter_path: "/Users/billyribeiro/forge-design-27b/exports/release_v7_1_run/mlx_lora_adapter"

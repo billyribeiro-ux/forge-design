@@ -1,0 +1,26 @@
+minimumReleaseAgeExclude:
+  - svelte@5.60.2
+  - "@sveltejs/kit@3.5.2"
+  - vite@8.4.2
+  - valibot@1.6.0
+  - lightweight-charts@5.4.0
+  - "@sveltejs/vite-plugin-svelte@7.3.3"
+  - "@voidzero-dev/vite-plus-core@8.4.2000"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.10.0"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.10.0"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.10.0"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.10.0"
+  - oxlint@1.97.0
+  - vite-plus@1.10.0
+  - "@rive-app/webgl2@2.59.0"
+  - "@splinetool/runtime@2.0.241"
+  - maplibre-gl@6.22.0
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
+overrides:
+  vite@*: "catalog:"
