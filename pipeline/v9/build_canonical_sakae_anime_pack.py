@@ -35,7 +35,7 @@ sys.dont_write_bytecode = True
 
 ROOT = Path("/Users/billyribeiro/forge-design-27b")
 DATA_V9 = ROOT / "data" / "release_v9"
-SAKAE_SFT = Path("/Users/billyribeiro/sakae-anime/data/sft/sft_train.jsonl")
+SAKAE_SFT = Path("/Users/billyribeiro/sakae-anime/data/sft/sakae_anime_canonical_verified.jsonl")
 PROC_DIR = Path(
     "/Users/billyribeiro/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B/snapshots/"
     "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
@@ -160,13 +160,14 @@ def _verify_one(item: tuple[str, str, str, str | None]) -> dict[str, Any]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--target-three", type=int, default=8)
-    ap.add_argument("--target-ogl", type=int, default=6)
-    ap.add_argument("--target-raw-webgl", type=int, default=6)
-    ap.add_argument("--target-gsap", type=int, default=6)
-    ap.add_argument("--target-canvas-svg", type=int, default=4)
-    ap.add_argument("--pool-multiplier", type=float, default=2.2)
+    ap.add_argument("--source", type=Path, default=SAKAE_SFT, help="Canonical sakae-anime SFT JSONL source")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--target-three", type=int, default=20)
+    ap.add_argument("--target-ogl", type=int, default=16)
+    ap.add_argument("--target-raw-webgl", type=int, default=14)
+    ap.add_argument("--target-gsap", type=int, default=16)
+    ap.add_argument("--target-canvas-svg", type=int, default=14)
+    ap.add_argument("--pool-multiplier", type=float, default=2.5)
     ap.add_argument("--resume", action="store_true", help="Keep already-verified rows in out-file and skip their IDs")
     ap.add_argument("--out-file", type=Path, default=DATA_V9 / "canonical_sakae_anime_verified.jsonl")
     ap.add_argument("--receipt-file", type=Path, default=DATA_V9 / "CANONICAL_SAKAE_ANIME_RECEIPT.json")
@@ -203,28 +204,58 @@ def main() -> int:
         "gsap": args.target_gsap,
         "css_canvas_svg": args.target_canvas_svg,
     }
-    pool_caps = {k: max(v + 6, int(round(v * args.pool_multiplier))) for k, v in targets.items()}
+    admitted: list[dict[str, Any]] = []
+    admitted_by_lib: Counter[str] = Counter()
+    admitted_by_dom: Counter[str] = Counter()
+    existing_ids: set[str] = set()
+    seen_hashes: set[str] = set()
+    args.out_file.parent.mkdir(parents=True, exist_ok=True)
+    if args.resume and args.out_file.is_file():
+        for line in args.out_file.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            er = json.loads(line)
+            admitted.append(er)
+            existing_ids.add(str(er.get("id", "")))
+            admitted_by_lib[str(er.get("lib", "unknown"))] += 1
+            admitted_by_dom[str(er.get("domain", "unknown"))] += 1
+            em = FENCE_RE.search(str(er["messages"][-1].get("content") or ""))
+            if em:
+                seen_hashes.add(hashlib.sha256(em.group(1).encode("utf-8")).hexdigest()[:16])
+        print(f"[RESUME] Loaded {len(admitted)} already-verified rows: libs={dict(admitted_by_lib)}", flush=True)
+    else:
+        args.out_file.write_text("", encoding="utf-8")
+
+    remaining = {k: max(0, targets[k] - admitted_by_lib[k]) for k in targets}
+    pool_caps = {k: (0 if remaining[k] == 0 else max(remaining[k] + 8, int(round(remaining[k] * args.pool_multiplier)))) for k in targets}
 
     buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
     drop_counts: Counter[str] = Counter()
-    seen_hashes: set[str] = set()
     max_j5_seen = 0.0
 
-    raw_lines = [l for l in SAKAE_SFT.read_text(encoding="utf-8").splitlines() if l.strip()]
+    raw_lines = [l for l in args.source.read_text(encoding="utf-8").splitlines() if l.strip()]
     rng = random.Random(20261215)
     rng.shuffle(raw_lines)
 
     for line in raw_lines:
         r = json.loads(line)
-        dom = str(r.get("domain", ""))
+        dom = str(r.get("department") or r.get("domain") or "")
         if dom in EXCLUDED_DOMAINS:
             continue
-        asst = str(r["messages"][-1].get("content") or "")
-        if "</think>" not in asst:
+        rid = f"sakae_anime_{r['id']}"
+        if rid in existing_ids:
+            continue
+        asst_msg = r["messages"][-1]
+        asst = str(asst_msg.get("content") or "")
+        rc = str(asst_msg.get("reasoning_content") or "").strip()
+        if rc:
+            post_think = asst
+        elif "</think>" in asst:
+            pre_think, post_think = asst.split("</think>", 1)
+            rc = pre_think.replace("<think>", "").strip()
+        else:
             drop_counts["no_think"] += 1
             continue
-        pre_think, post_think = asst.split("</think>", 1)
-        rc = pre_think.replace("<think>", "").strip()
         if len(rc) < 40:
             drop_counts["short_think"] += 1
             continue
@@ -252,7 +283,11 @@ def main() -> int:
         if not hyg.get("passed"):
             drop_counts["hygiene"] += 1
             continue
-        user_prompt = str(r["messages"][0].get("content") or "").strip()
+        user_msgs = [m_u for m_u in r["messages"] if m_u.get("role") == "user"]
+        user_prompt = str(user_msgs[0].get("content") or "").strip() if user_msgs else ""
+        if not user_prompt:
+            drop_counts["no_user"] += 1
+            continue
         g5 = word_ngrams(user_prompt, 5)
         leaked = False
         for _, bg in bench_grams:
@@ -268,7 +303,7 @@ def main() -> int:
 
         # Build canonical Qwen3.8 SFT row with positive-only SYSTEM_PROMPT
         cand_row = {
-            "id": f"sakae_anime_{r['id']}",
+            "id": rid,
             "source": "sakae_anime_verified_v1",
             "eval_bucket": "motion_webgl",
             "tier": tier,
@@ -302,7 +337,7 @@ def main() -> int:
             break
 
     pool_summary = {k: len(v) for k, v in buckets.items()}
-    print(f"[PREFILTER] pool={pool_summary} drops={dict(drop_counts)} max_j5={max_j5_seen:.4f}", flush=True)
+    print(f"[PREFILTER] remaining={remaining} pool={pool_summary} drops={dict(drop_counts)} max_j5={max_j5_seen:.4f}", flush=True)
 
     # Interleave candidates so all 5 libs fill smoothly in parallel
     candidates: list[dict[str, Any]] = []
@@ -311,24 +346,6 @@ def main() -> int:
         for lib in ("three", "ogl", "raw_webgl", "gsap", "css_canvas_svg"):
             if idx < len(buckets[lib]):
                 candidates.append(buckets[lib][idx])
-
-    admitted: list[dict[str, Any]] = []
-    admitted_by_lib: Counter[str] = Counter()
-    admitted_by_dom: Counter[str] = Counter()
-    existing_ids: set[str] = set()
-    args.out_file.parent.mkdir(parents=True, exist_ok=True)
-    if args.resume and args.out_file.is_file():
-        for line in args.out_file.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            er = json.loads(line)
-            admitted.append(er)
-            existing_ids.add(str(er.get("id", "")))
-            admitted_by_lib[str(er.get("lib", "unknown"))] += 1
-            admitted_by_dom[str(er.get("domain", "unknown"))] += 1
-        print(f"[RESUME] Loaded {len(admitted)} already-verified rows: libs={dict(admitted_by_lib)}", flush=True)
-    else:
-        args.out_file.write_text("", encoding="utf-8")
 
     fail_reasons: Counter[str] = Counter()
     total_tested = 0
@@ -376,7 +393,7 @@ def main() -> int:
 
     receipt = {
         "schema": "canonical-sakae-anime-verified-v1",
-        "source": str(SAKAE_SFT),
+        "source": str(args.source),
         "out_file": str(args.out_file),
         "total_tested_playwright": total_tested,
         "total_admitted": len(admitted),

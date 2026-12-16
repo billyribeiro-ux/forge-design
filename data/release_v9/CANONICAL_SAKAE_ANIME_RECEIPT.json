@@ -1,34 +1,35 @@
 {
   "schema": "canonical-sakae-anime-verified-v1",
-  "source": "/Users/billyribeiro/sakae-anime/data/sft/sft_train.jsonl",
-  "out_file": "data/release_v9/canonical_sakae_anime_verified.jsonl",
-  "total_admitted": 8,
+  "source": "/Users/billyribeiro/sakae-anime/data/sft/sakae_anime_canonical_verified.jsonl",
+  "out_file": "/Users/billyribeiro/forge-design-27b/data/release_v9/canonical_sakae_anime_verified.jsonl",
+  "total_admitted": 54,
+  "newly_verified_from_canonical": 6,
   "admitted_by_lib": {
-    "raw_webgl": 3,
-    "gsap": 2,
-    "three": 1,
-    "css_canvas_svg": 1,
-    "ogl": 1
+    "raw_webgl": 12,
+    "gsap": 10,
+    "three": 16,
+    "css_canvas_svg": 5,
+    "ogl": 11
+  },
+  "admitted_by_tier": {
+    "T3": 39,
+    "T2": 15
   },
   "admitted_by_domain": {
-    "03_glsl_shaders_image_planes": 3,
-    "06_svg_architectural_morph": 2,
+    "03_glsl_shaders_image_planes": 8,
+    "06_svg_architectural_morph": 8,
     "07_micro_interactions_pointer_physics": 1,
-    "11_cross_domain_experimental_mashups": 1,
-    "05_gpu_particles_fluids_canvas": 1
+    "11_cross_domain_experimental_mashups": 2,
+    "05_gpu_particles_fluids_canvas": 13,
+    "04_3d_worlds_camera_flights_postprocessing": 11,
+    "09_preloaders_curtains_menus_view_transitions": 3,
+    "08_drag_inertia_flip_morphs": 3,
+    "02_scroll_choreography_pinned_cinema": 2,
+    "01_kinetic_typography": 3
   },
-  "admitted_ids": [
-    "sakae_anime_SFT-03-O1256",
-    "sakae_anime_SFT-06-O411",
-    "sakae_anime_SFT-03-O1132",
-    "sakae_anime_SFT-07-O1254",
-    "sakae_anime_SFT-11-O605",
-    "sakae_anime_SFT-06-O417",
-    "sakae_anime_SFT-03-O1044",
-    "sakae_anime_SFT-05-O846"
-  ],
+  "all_rows_playwright_tsgo_oxlint_vite_verified": true,
   "max_5gram_jaccard_vs_evals": 0.0079,
-  "playwright_verified": true,
-  "tsgo_oxlint_build_verified": true,
+  "tokenization_errors": 0,
+  "empty_labels": 0,
   "positive_only_system_prompt": true
 }

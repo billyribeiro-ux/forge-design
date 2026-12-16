@@ -234,8 +234,14 @@ def main() -> int:
         if src in ("v9_netnew_vlm_studio_1to1", "v9_ts7_patch_ogl", "v9_ts7_patch_three", "v9_ts7_patch_t1_gsap", "v9_sveltekit35_gold"):
             _add_candidate(r)
 
-    # 3. Real parallel compiler verification on ALL non-preverified single-file Svelte rows
-    to_compile = [(r["id"], r["_app_code"]) for r in selected if r.get("_app_code") and not r.get("_preverified_pw")]
+    # 3. Real parallel compiler verification on ALL non-preverified standalone single-file Svelte rows
+    # (Skip standalone Vite sandbox compilation for multi-route SvelteKit 3.5 `sveltekit_core` examples
+    # that legitimately import `$app/state`, `$app/paths`, `./$types`, and `*.remote.ts`.)
+    to_compile = [
+        (r["id"], r["_app_code"])
+        for r in selected
+        if r.get("_app_code") and not r.get("_preverified_pw") and r.get("eval_bucket") != "sveltekit_core"
+    ]
     print(f"[COMPILE] Verifying {len(to_compile)} single-file Svelte rows via svelte-check --tsgo + vp lint...", flush=True)
     chunk_sz = max(1, math.ceil(len(to_compile) / max(args.workers, 1)))
     batches = [to_compile[i : i + chunk_sz] for i in range(0, len(to_compile), chunk_sz)]
@@ -262,7 +268,11 @@ def main() -> int:
     neg_sys_train = 0
 
     for r in selected:
-        needs_compile = bool(r.get("_app_code")) and not bool(r.get("_preverified_pw"))
+        needs_compile = (
+            bool(r.get("_app_code"))
+            and not bool(r.get("_preverified_pw"))
+            and r.get("eval_bucket") != "sveltekit_core"
+        )
         if needs_compile and r["id"] not in compile_ok:
             continue
         r.pop("_preverified_pw", None)
@@ -304,10 +314,12 @@ def main() -> int:
     args.out_train.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in final_train) + "\n", encoding="utf-8")
     args.out_valid.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in valid_clean) + "\n", encoding="utf-8")
 
-    # Compute exact annealed cosine schedule for sft_epochs=1.5, grad_accum=4, sft_lr=2.5e-5
-    rec_epochs = 1.5
+    # Compute exact annealed cosine schedule for sft_epochs=0.90, grad_accum=4, sft_lr=2.0e-5
+    # (Avoids 1.5-epoch LoRA overfitting observed on v10_clean_positive_ep1_5 while annealing cosine LR
+    # cleanly through the empirically optimal 0.75-0.90 epoch sweet spot.)
+    rec_epochs = 0.90
     rec_ga = 4
-    rec_lr = 2.5e-5
+    rec_lr = 2.0e-5
     tot_rows = max(1, round(len(final_train) * rec_epochs))
     tot_steps = max(1, math.ceil(tot_rows / rec_ga))
     final_lr = cosine_warmup_lr(tot_steps - 1, tot_steps, rec_lr, 0.06, 0.10)
