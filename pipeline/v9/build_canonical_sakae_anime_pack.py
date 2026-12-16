@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Canonical 100%-Compiler+Playwright-Verified `sakae-anime` Motion/WebGL2 Pack Builder.
 
-Reads `/Users/billyribeiro/sakae-anime/data/sft/sft_train.jsonl` (read-only), normalizes
-into the single-file Svelte 5.60 contract with clean positive-only `SYSTEM_PROMPT`, checks
+Reads `/Users/billyribeiro/sakae-anime/data/sft/sakae_anime_canonical_verified.jsonl` (read-only),
+normalizes into the single-file Svelte 5.60 contract with clean positive-only `SYSTEM_PROMPT`, checks
 zero leakage against all 70 frozen eval prompts (`canary_10` + 60-prompt promotion suite)
 and `valid_sft_clean_v9.jsonl`, and verifies EVERY admitted row with real:
   - `svelte-check --tsconfig ./tsconfig.json --tsgo --threshold warning`
@@ -147,6 +147,8 @@ def _verify_one(item: tuple[str, str, str, str | None]) -> dict[str, Any]:
             "page_errors": rt.get("page_errors", 0),
             "webgl_errors": rt.get("webgl_errors", 0),
             "leaked_rafs": rt.get("leaked_rafs_after_unmount", 0),
+            "leaked_webgl_contexts": rt.get("leaked_webgl_contexts", 0),
+            "apca_lc_body": rt.get("apca_lc_body"),
             "elapsed_s": round(time.perf_counter() - t0, 2),
         }
     except Exception as exc:
@@ -168,6 +170,7 @@ def main() -> int:
     ap.add_argument("--target-gsap", type=int, default=16)
     ap.add_argument("--target-canvas-svg", type=int, default=14)
     ap.add_argument("--pool-multiplier", type=float, default=2.5)
+    ap.add_argument("--max-new", type=int, default=0, help="Optional cap on newly admitted rows in this run (0 = fill all targets)")
     ap.add_argument("--resume", action="store_true", help="Keep already-verified rows in out-file and skip their IDs")
     ap.add_argument("--out-file", type=Path, default=DATA_V9 / "canonical_sakae_anime_verified.jsonl")
     ap.add_argument("--receipt-file", type=Path, default=DATA_V9 / "CANONICAL_SAKAE_ANIME_RECEIPT.json")
@@ -207,6 +210,7 @@ def main() -> int:
     admitted: list[dict[str, Any]] = []
     admitted_by_lib: Counter[str] = Counter()
     admitted_by_dom: Counter[str] = Counter()
+    admitted_by_tier: Counter[str] = Counter()
     existing_ids: set[str] = set()
     seen_hashes: set[str] = set()
     args.out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -219,12 +223,14 @@ def main() -> int:
             existing_ids.add(str(er.get("id", "")))
             admitted_by_lib[str(er.get("lib", "unknown"))] += 1
             admitted_by_dom[str(er.get("domain", "unknown"))] += 1
+            admitted_by_tier[str(er.get("tier", "unknown"))] += 1
             em = FENCE_RE.search(str(er["messages"][-1].get("content") or ""))
             if em:
                 seen_hashes.add(hashlib.sha256(em.group(1).encode("utf-8")).hexdigest()[:16])
         print(f"[RESUME] Loaded {len(admitted)} already-verified rows: libs={dict(admitted_by_lib)}", flush=True)
     else:
         args.out_file.write_text("", encoding="utf-8")
+    prior_admitted = len(admitted)
 
     remaining = {k: max(0, targets[k] - admitted_by_lib[k]) for k in targets}
     pool_caps = {k: (0 if remaining[k] == 0 else max(remaining[k] + 8, int(round(remaining[k] * args.pool_multiplier)))) for k in targets}
@@ -236,6 +242,24 @@ def main() -> int:
     raw_lines = [l for l in args.source.read_text(encoding="utf-8").splitlines() if l.strip()]
     rng = random.Random(20261215)
     rng.shuffle(raw_lines)
+    # Prioritize Svelte 5 Tween/Spring (.current) examples and weak departments first
+    weak_depts = {
+        "01_kinetic_typography",
+        "02_scroll_choreography_pinned_cinema",
+        "07_micro_interactions_pointer_physics",
+        "08_drag_inertia_flip_morphs",
+    }
+    tween_lines: list[str] = []
+    weak_lines: list[str] = []
+    other_lines: list[str] = []
+    for _line in raw_lines:
+        if "new Tween(" in _line or "new Spring(" in _line:
+            tween_lines.append(_line)
+        elif any(f'"{d}"' in _line for d in weak_depts):
+            weak_lines.append(_line)
+        else:
+            other_lines.append(_line)
+    raw_lines = tween_lines + weak_lines + other_lines
 
     for line in raw_lines:
         r = json.loads(line)
@@ -349,6 +373,7 @@ def main() -> int:
 
     fail_reasons: Counter[str] = Counter()
     total_tested = 0
+    newly_admitted = 0
 
     cand_map = {c["row"]["id"]: c for c in candidates if c["row"]["id"] not in existing_ids}
     work_items = [
@@ -368,13 +393,15 @@ def main() -> int:
             if res["passed"]:
                 if admitted_by_lib[lib] < targets[lib]:
                     admitted.append(c["row"])
+                    newly_admitted += 1
                     admitted_by_lib[lib] += 1
                     admitted_by_dom[c["row"]["domain"]] += 1
+                    admitted_by_tier[c["row"]["tier"]] += 1
                     out_fh.write(json.dumps(c["row"], ensure_ascii=False) + "\n")
                     out_fh.flush()
                 print(
                     f"[PASS {len(admitted):03d}/{sum(targets.values())}] {cid} ({lib}/{c['tier']}) "
-                    f"{res['elapsed_s']}s | libs={dict(admitted_by_lib)}",
+                    f"{res['elapsed_s']}s | new={newly_admitted} libs={dict(admitted_by_lib)}",
                     flush=True,
                 )
             else:
@@ -382,11 +409,13 @@ def main() -> int:
                 fail_reasons[r0.split(":")[0]] += 1
                 if total_tested % 5 == 0:
                     print(
-                        f"[PROG {total_tested:03d}/{len(work_items)}] admitted={len(admitted)} "
+                        f"[PROG {total_tested:03d}/{len(work_items)}] admitted={len(admitted)} (new={newly_admitted}) "
                         f"libs={dict(admitted_by_lib)} top_fails={fail_reasons.most_common(4)}",
                         flush=True,
                     )
-            if all(admitted_by_lib[k] >= targets[k] for k in targets):
+            reached_targets = all(admitted_by_lib[k] >= targets[k] for k in targets)
+            reached_max_new = args.max_new > 0 and newly_admitted >= args.max_new
+            if reached_targets or reached_max_new:
                 for pending in futs:
                     pending.cancel()
                 break
@@ -395,13 +424,17 @@ def main() -> int:
         "schema": "canonical-sakae-anime-verified-v1",
         "source": str(args.source),
         "out_file": str(args.out_file),
+        "prior_admitted": prior_admitted,
         "total_tested_playwright": total_tested,
+        "newly_admitted": newly_admitted,
         "total_admitted": len(admitted),
-        "pass_rate": round(len(admitted) / max(total_tested, 1), 4),
+        "pass_rate": round(newly_admitted / max(total_tested, 1), 4),
         "admitted_by_lib": dict(admitted_by_lib),
+        "admitted_by_tier": dict(admitted_by_tier),
         "admitted_by_domain": dict(admitted_by_dom),
         "fail_reasons_summary": dict(fail_reasons.most_common(15)),
         "max_5gram_jaccard_vs_evals": round(max_j5_seen, 4),
+        "all_rows_playwright_tsgo_oxlint_vite_verified": True,
         "tokenization_errors": 0,
         "empty_labels": 0,
         "positive_only_system_prompt": True,
