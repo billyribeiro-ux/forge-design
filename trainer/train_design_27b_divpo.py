@@ -1162,7 +1162,7 @@ def parse_args(argv: list[str] | None = None) -> Design27BDivpoConfig:
     ap.add_argument(
         "--diagnostic-only-pools",
         type=str,
-        default="/Users/billyribeiro/forge-design-27b/data/release_v3/SHORTCUT_AUDIT.json",
+        default=str(TRAINER_DIR / "SHORTCUT_AUDIT.json"),
         help="Path to SHORTCUT_AUDIT.json or comma-separated diagnostic-only pool names",
     )
     ap.add_argument("--use-rslora", action="store_true", help="Forbidden; triggers fail-closed rc=1")
