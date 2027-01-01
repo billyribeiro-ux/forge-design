@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import signal
 import socket
@@ -31,7 +32,7 @@ from typing import Any
 
 sys.dont_write_bytecode = True
 
-ROOT = Path("/Users/billyribeiro/forge-design-27b")
+ROOT = Path(__file__).resolve().parent.parent
 SANDBOX_DIR = ROOT / "sandbox_v2"
 TMP_PREFIX = "forge_design_v2_verify_"
 
@@ -650,6 +651,52 @@ def _find_chrome() -> str:
     raise FileNotFoundError("Chrome binary not found")
 
 
+_SVELTE_TS_SCRIPT_RE = re.compile(
+    r"""<script\b[^>]*\blang\s*=\s*["']ts["'][^>]*>(.*?)</script>""",
+    re.S | re.I,
+)
+
+
+def _extract_svelte_ts_shims(tmp_dir: Path) -> list[Path]:
+    """Extract `<script lang="ts">` blocks from `src/**/*.svelte` so `tsc --noEmit` checks Svelte TS without `svelte-check`."""
+    created: list[Path] = []
+    for idx, sp in enumerate(sorted((tmp_dir / "src").rglob("*.svelte"))):
+        txt = sp.read_text(encoding="utf-8", errors="replace")
+        blocks = _SVELTE_TS_SCRIPT_RE.findall(txt)
+        if not blocks:
+            continue
+        shim = sp.parent / f"__vk_ts_{idx}_{sp.stem}.ts"
+        shim.write_text(
+            '/// <reference types="svelte" />\n'
+            + "\n".join(b.strip() for b in blocks if b.strip())
+            + "\nexport {};\n",
+            encoding="utf-8",
+        )
+        created.append(shim)
+    return created
+
+
+def _run_svelte_compiler_check(tmp_dir: Path, env: dict[str, str]) -> dict[str, Any]:
+    """Compile every `src/**/*.svelte` file with real `svelte/compiler` (`runes: true`, 0 errors, 0 warnings)."""
+    script = (
+        "import fs from 'node:fs'; import path from 'node:path'; "
+        "import { compile } from 'svelte/compiler'; "
+        "const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => "
+        "  e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.svelte') ? [path.join(d, e.name)] : []); "
+        "const errs = []; const warns = []; "
+        "for (const f of walk('src')) { "
+        "  try { "
+        "    const r = compile(fs.readFileSync(f, 'utf8'), { filename: f, runes: true, generate: 'client' }); "
+        "    for (const w of (r.warnings || [])) warns.push(`${f}:${w.code}:${w.message}`); "
+        "  } catch (e) { errs.push(`${f}:${e.message || e}`); } "
+        "} "
+        "console.log(JSON.stringify({ errors: errs, warnings: warns })); "
+        "process.exit(errs.length === 0 && warns.length === 0 ? 0 : 1);"
+    )
+    cp = subprocess.run(["node", "--input-type=module", "-e", script], cwd=tmp_dir, env=env, capture_output=True, text=True, timeout=60)
+    return {"ok": cp.returncode == 0, "stderr": (cp.stderr + cp.stdout)[-600:]}
+
+
 def _free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
@@ -700,16 +747,28 @@ def verify_candidate(
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_text(content, encoding="utf-8")
 
-        # Direct binary execution (NEVER invokes `pnpm` inside /tmp!)
+        # Direct binary execution (Dec 2026 stack: optional svelte-kit sync -> svelte/compiler -> vp check -> tsc --noEmit -> vp build)
         bin_dir = tmp_dir / "node_modules" / ".bin"
         static_checks: dict[str, Any] = {}
-        for name, cmd in (
-            ("svelte_check", [str(bin_dir / "svelte-check"), "--tsconfig", "./tsconfig.json", "--tsgo", "--threshold", "warning"]),
-            ("oxlint", [str(bin_dir / "vp"), "lint", "--deny-warnings", "src"]),
-            ("vite_build", [str(bin_dir / "vp"), "build"]),
-        ):
-            cp = subprocess.run(cmd, cwd=tmp_dir, env=env, capture_output=True, text=True, timeout=60)
-            static_checks[name] = {"ok": cp.returncode == 0, "stderr": (cp.stderr + cp.stdout)[-600:]}
+        if (tmp_dir / "src" / "routes").is_dir() and (bin_dir / "svelte-kit").exists():
+            sk_cp = subprocess.run([str(bin_dir / "svelte-kit"), "sync"], cwd=tmp_dir, env=env, capture_output=True, text=True, timeout=60)
+            static_checks["svelte_kit_sync"] = {"ok": sk_cp.returncode == 0, "stderr": (sk_cp.stderr + sk_cp.stdout)[-600:]}
+
+        static_checks["svelte_compile"] = _run_svelte_compiler_check(tmp_dir, env)
+
+        vp_chk = subprocess.run([str(bin_dir / "vp"), "check", "--no-fmt", "src"], cwd=tmp_dir, env=env, capture_output=True, text=True, timeout=60)
+        static_checks["vp_check"] = {"ok": vp_chk.returncode == 0, "stderr": (vp_chk.stderr + vp_chk.stdout)[-600:]}
+
+        shims = _extract_svelte_ts_shims(tmp_dir)
+        try:
+            tsc_cp = subprocess.run([str(bin_dir / "tsc"), "--noEmit"], cwd=tmp_dir, env=env, capture_output=True, text=True, timeout=60)
+            static_checks["tsc_noemit"] = {"ok": tsc_cp.returncode == 0, "stderr": (tsc_cp.stderr + tsc_cp.stdout)[-600:]}
+        finally:
+            for s in shims:
+                s.unlink(missing_ok=True)
+
+        vp_bld = subprocess.run([str(bin_dir / "vp"), "build"], cwd=tmp_dir, env=env, capture_output=True, text=True, timeout=60)
+        static_checks["vite_build"] = {"ok": vp_bld.returncode == 0, "stderr": (vp_bld.stderr + vp_bld.stdout)[-600:]}
 
         if not all(v["ok"] for v in static_checks.values()):
             return {

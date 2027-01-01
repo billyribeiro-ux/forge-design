@@ -60,7 +60,9 @@ MAX_PREFLIGHT_VRAM_GIB = 76.0
 GIB = 1 << 30
 GAMMA_SWEEP_GRID = (0.40, 0.55, 0.70, 0.85, 1.00)
 SFT_ANCHOR_MANIFEST_NAME = "SFT_ANCHOR_MANIFEST.json"
-DEFAULT_SAKAE_LOCK_PATH = Path("/Users/billyribeiro/sakae/SAKAE_LOCK.json")
+REPO_ROOT = TRAINER_DIR.parent
+DEFAULT_DESIGN_CONTRACT_PATH = REPO_ROOT / "DESIGN_CONTRACT.json"
+DEFAULT_SAKAE_LOCK_PATH = DEFAULT_DESIGN_CONTRACT_PATH
 EXPECTED_LM_LEAVES = frozenset({
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj",
@@ -236,16 +238,26 @@ def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
             tmp_path.unlink(missing_ok=True)
 
 
-def load_policy_leak_rules(lock_path: Path = DEFAULT_SAKAE_LOCK_PATH) -> dict[str, Any]:
-    """Load banned packages and forbidden SK2/Svelte 4 syntax dynamically from SAKAE_LOCK.json."""
+def load_policy_leak_rules(lock_path: Path = DEFAULT_DESIGN_CONTRACT_PATH) -> dict[str, Any]:
+    """Load banned packages and forbidden SK2/Svelte 4 syntax dynamically from local DESIGN_CONTRACT.json."""
     if not lock_path.is_file():
-        raise FileNotFoundError(f"Missing SAKAE_LOCK.json at {lock_path}")
+        raise FileNotFoundError(f"Missing policy contract at {lock_path}")
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
-    banned = lock.get("hard_banned_packages") or {}
-    tailwind_pkgs = [str(p) for p in banned.get("tailwind") or ()]
-    lucide_pkgs = [str(p) for p in banned.get("lucide") or ()]
-    syntax_lock = lock.get("sveltekit_3_4_and_svelte_5_60_syntax_lock") or {}
-    forbidden_syntax = [str(t) for t in syntax_lock.get("forbidden_in_gold_outputs") or ()]
+    if "global_hard_bans" in lock:
+        bans = lock["global_hard_bans"]
+        tailwind_pkgs = [str(p) for p in bans.get("forbid_tailwind") or ()]
+        lucide_pkgs = [str(p) for p in bans.get("forbid_lucide") or ()]
+        forbidden_syntax = [
+            str(t)
+            for k in ("forbid_svelte4", "forbid_legacy_imports", "forbid_legacy_config")
+            for t in (bans.get(k) or ())
+        ]
+    else:
+        banned = lock.get("hard_banned_packages") or {}
+        tailwind_pkgs = [str(p) for p in banned.get("tailwind") or ()]
+        lucide_pkgs = [str(p) for p in banned.get("lucide") or ()]
+        syntax_lock = lock.get("sveltekit_3_7_and_svelte_5_64_syntax_lock") or lock.get("sveltekit_3_4_and_svelte_5_60_syntax_lock") or {}
+        forbidden_syntax = [str(t) for t in syntax_lock.get("forbidden_in_gold_outputs") or ()]
     if not tailwind_pkgs or not lucide_pkgs or not forbidden_syntax:
         raise ValueError(f"Incomplete policy lock in {lock_path}")
     pkg_alt = "|".join(re.escape(p) for p in sorted(set(tailwind_pkgs + lucide_pkgs)))

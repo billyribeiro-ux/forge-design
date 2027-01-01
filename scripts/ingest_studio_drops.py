@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """1-Command Studio Drop Verifier, Visual Preview Gallery & SFT Corpus Promoter.
 
-Scans `/Users/billyribeiro/forge-design-27b/inbox_studio_drops/` for any `.svelte`
-file or multi-file drop folder, runs the full Wave 0 verification gate:
+Scans `inbox_studio_drops/` inside this repository for any `.svelte`
+file or multi-file drop folder, runs the full Dec 2026 verification gate:
   - `design_hygiene_gate` (world-parameterized)
-  - `svelte-check`, `oxlint`, `vite build`
+  - `svelte/compiler`, `vp check`, `tsc --noEmit`, `vp build`
   - Live headless Chromium (`1440x900` desktop + `780x1688` mobile dsf=2 + `1200x675` 2x3 motion contact sheet)
   - APCA Lc (>=60 body / >=45 H1), loaded fonts, strobe check, 0 leaked RAFs/WebGL contexts, reduced-motion parity
   - Real 768-dim DINOv2-small `DiversityFirewall` (`<= 0.88` intra, `<= 0.84` slop)
@@ -26,7 +26,7 @@ from typing import Any
 
 sys.dont_write_bytecode = True
 
-ROOT = Path("/Users/billyribeiro/forge-design-27b")
+ROOT = Path(__file__).resolve().parent.parent
 INBOX_DIR = ROOT / "inbox_studio_drops"
 GALLERY_DIR = INBOX_DIR / "_gallery"
 PROMOTED_JSONL = ROOT / "lanes" / "studio_drops_promoted.jsonl"
@@ -186,7 +186,7 @@ def ingest(inbox: Path = INBOX_DIR) -> dict[str, Any]:
                 reasons.extend(div_res["failure_reasons"])
 
         w = worlds.get(world_id, next(iter(worlds.values())))
-        prompt = str(meta.get("prompt", f"Build a verified studio Svelte 5.59 + Native OKLCH CSS experience for `{drop_id}` in {w['label']} (Tier {tier})."))
+        prompt = str(meta.get("prompt", f"Build a verified studio Svelte 5.64.0 + Native OKLCH CSS experience for `{drop_id}` in {w['label']} (Tier {tier})."))
         think = build_manifesto_think(
             world_label=w["label"],
             motion_tier=tier,
@@ -207,7 +207,7 @@ def ingest(inbox: Path = INBOX_DIR) -> dict[str, Any]:
             "dinov2_slop_sim": div_res.get("slop_centroid_similarity"),
             "dinov2_intra_sim": div_res.get("max_intra_cosine"),
         }
-        summary = f"Built and verified studio drop `{drop_id}` in Svelte 5.59 + Native OKLCH CSS with 0 errors, APCA Lc >= 60, 0px overflow, and 0 leaked RAFs/contexts."
+        summary = f"Built and verified studio drop `{drop_id}` in Svelte 5.64.0 + Native OKLCH CSS with 0 errors, APCA Lc >= 60, 0px overflow, and 0 leaked RAFs/contexts."
         wrapped = (
             wrap_agentic_row(f"drop_{drop_id}_{drop_sha[:8]}", lane, "studio_drop", prompt, think, files, res.get("runtime") or {}, summary, row_meta)
             if meta.get("interaction_mode", "agentic_tool_loop") != "single_shot"

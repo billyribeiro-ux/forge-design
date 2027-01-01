@@ -5,7 +5,7 @@ Executes full Layer-1 Chromium kinematics + Layer-2 DINOv2-small neural diversit
 + Hygiene + Leakage verification across all 6 Wave 1 lanes:
   - D1 (`550`): Editorial Art Direction & Brand Worlds
   - D2 (`420`): Native Modern CSS & 1000mph Craft
-  - D3 (`500`): Svelte 5.59 Full-Journey UX, Bespoke SVG & Micro-Audio
+  - D3 (`500`): Svelte 5.64.0 Full-Journey UX, Bespoke SVG & Micro-Audio
   - D4 (`520`): Scroll Cinema & Living Dataviz (curated legacy + new)
   - D5 (`560`): WebGL / WebGPU / TSL / OGL / 3D & Physics (curated legacy + new)
   - D7 (`300`): 180 Read-Only Plan Mode + 120 Multi-Route SvelteKit & Pivots
@@ -160,7 +160,7 @@ def _curate_legacy_batch(target_lane: str, max_keep: int, workers: int, leak_fw:
                 "dinov2_slop_sim": dres["slop_centroid_similarity"],
                 "dinov2_intra_sim": dres["max_intra_cosine"],
             }
-            summary = f"Built and verified `{orig.get('category', 'motion')}` in Svelte 5.59 + Native OKLCH CSS with 0 console/WebGL errors, 0px overflow, and 0 leaked RAFs/contexts."
+            summary = f"Built and verified `{orig.get('category', 'motion')}` in Svelte 5.64.0 + Native OKLCH CSS with 0 console/WebGL errors, 0px overflow, and 0 leaked RAFs/contexts."
             wrapped = (
                 wrap_agentic_row(jid, target_lane, str(orig.get("category", "motion")), user_msg, think, m["files"], res_map[jid]["runtime"], summary, row_meta)
                 if (m["idx"] % 2 == 0)
@@ -266,7 +266,7 @@ def build_lane(lane: str, target: int, workers: int, seed_base: int, leak_fw: Le
                         "dinov2_slop_sim": dres["slop_centroid_similarity"],
                         "dinov2_intra_sim": dres["max_intra_cosine"],
                     }
-                    summary = f"Built and verified `{b['domain_name']}` ({b['aesthetic_label']}, Tier {b['motion_tier']}) in Svelte 5.59 + Native OKLCH CSS with 0 console/WebGL errors, APCA Lc >= 60, 0px overflow, and 0 leaked RAFs/contexts."
+                    summary = f"Built and verified `{b['domain_name']}` ({b['aesthetic_label']}, Tier {b['motion_tier']}) in Svelte 5.64.0 + Native OKLCH CSS with 0 console/WebGL errors, APCA Lc >= 60, 0px overflow, and 0 leaked RAFs/contexts."
                     use_agentic = (b["interaction_mode"] != "single_shot")
                     wrapped = (
                         wrap_agentic_row(jid, lane, b["layout_topology"], p["prompt"], think, p["files"], res_map[jid]["runtime"], summary, meta)
