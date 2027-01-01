@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """Real Multi-File Project Folder End-to-End Agent Gate for Forge-Design-27B v9.
 
-Executes a live Forge-Design-27B endpoint inside REAL temporary Vite+ / Svelte 5.60
+Executes a live Forge-Design-27B endpoint inside REAL temporary Vite+ / Svelte 5.64.0
 project folders on disk (cloned from sandbox_v2 via APFS copy-on-write) using the
 exact `forge-acp` wire schema (`tools.rs` / `session.rs`):
   1. Task 1 (Fresh Multi-File Feature): Inspect existing tokens/project first, build a
      multi-file Valibot v1.6 + Lightweight Charts v5.4 panel across `src/lib/types.ts`,
      `src/lib/ChartPanel.svelte`, and `src/App.svelte`.
   2. Task 2 (Handoff Continuation + `{@attach}`): Continue another agent's existing
-     3-file editorial app, add `src/lib/attachments.ts` using real Svelte 5.60
+     3-file editorial app, add `src/lib/attachments.ts` using real Svelte 5.64.0
      `Attachment` from `svelte/attachments` + `{@attach ...}` via surgical `edit_file`
      without destroying untouched files.
-  3. Task 3 (Compiler/RAF Bug Recovery): Run `svelte-check --tsgo --threshold warning`,
+  3. Task 3 (Compiler/RAF Bug Recovery): Run `vp check --no-fmt src` and `pnpm exec tsc --noEmit`,
      diagnose & surgically fix Svelte 4 `export let`, TS7 `verbatimModuleSyntax`, and
      uncleaned `requestAnimationFrame` bugs.
 
 Every task is hard-graded on:
   - Zero blind edits (`edit_file` only after `read_file` of the same path)
   - Zero bleed (`svelte.config.js`, Tailwind/`@apply`, `new Attachment(`, Lucide,
-    Svelte 4, `@fontsource`, `: any`, `$app/stores`, `$app/environment`)
-  - Real `npx svelte-check --tsgo --threshold warning` (0 errors, 0 warnings)
-  - Real `vp lint --deny-warnings src` (0 errors, 0 warnings)
+    Svelte 4, `@fontsource`, `: any`, `$app/stores`, `$app/environment`, `svelte-check`)
+  - Real `svelte/compiler` (`runes: true`, 0 errors, 0 warnings)
+  - Real `vp check --no-fmt src` + `tsc --noEmit` (0 errors, 0 warnings)
   - Real `vp build` (exit 0)
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("/Users/billyribeiro/forge-design-27b")
+ROOT = Path(__file__).resolve().parent.parent
 SANDBOX_DIR = ROOT / "sandbox_v2"
 EXTRA_PATHS = [
     str(Path.home() / ".local/share/vite-plus/bin"),
@@ -286,13 +286,45 @@ def _exec_tool(ws: Path, name: str, args: dict[str, Any], state: dict[str, Any])
 def _run_workspace_gates(ws: Path) -> dict[str, Any]:
     env = _env()
     out: dict[str, Any] = {}
-    for key, cmd in (
-        ("svelte_check", ["./node_modules/.bin/svelte-check", "--tsconfig", "./tsconfig.json", "--tsgo", "--threshold", "warning"]),
-        ("oxlint", ["vp", "lint", "--deny-warnings", "src"]),
-        ("vp_build", ["vp", "build"]),
-    ):
-        r = subprocess.run(cmd, cwd=str(ws), env=env, capture_output=True, text=True, timeout=90)
-        out[key] = {"ok": r.returncode == 0, "output": (r.stdout + "\n" + r.stderr).strip()[-1200:]}
+    bin_dir = ws / "node_modules" / ".bin"
+    svelte_script = (
+        "import fs from 'node:fs'; import path from 'node:path'; "
+        "import { compile } from 'svelte/compiler'; "
+        "const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => "
+        "  e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.svelte') ? [path.join(d, e.name)] : []); "
+        "const errs = []; const warns = []; "
+        "for (const f of walk('src')) { "
+        "  try { "
+        "    const r = compile(fs.readFileSync(f, 'utf8'), { filename: f, runes: true, generate: 'client' }); "
+        "    for (const w of (r.warnings || [])) warns.push(`${f}:${w.code}:${w.message}`); "
+        "  } catch (e) { errs.push(`${f}:${e.message || e}`); } "
+        "} "
+        "console.log(JSON.stringify({ errors: errs, warnings: warns })); "
+        "process.exit(errs.length === 0 && warns.length === 0 ? 0 : 1);"
+    )
+    sc_r = subprocess.run(["node", "--input-type=module", "-e", svelte_script], cwd=str(ws), env=env, capture_output=True, text=True, timeout=90)
+    out["svelte_compile"] = {"ok": sc_r.returncode == 0, "output": (sc_r.stdout + "\n" + sc_r.stderr).strip()[-1200:]}
+
+    vp_r = subprocess.run([str(bin_dir / "vp"), "check", "--no-fmt", "src"], cwd=str(ws), env=env, capture_output=True, text=True, timeout=90)
+    out["vp_check"] = {"ok": vp_r.returncode == 0, "output": (vp_r.stdout + "\n" + vp_r.stderr).strip()[-1200:]}
+
+    script_re = re.compile(r"""<script\b[^>]*\blang\s*=\s*["']ts["'][^>]*>(.*?)</script>""", re.S | re.I)
+    shims: list[Path] = []
+    for idx, sp in enumerate(sorted((ws / "src").rglob("*.svelte"))):
+        blocks = script_re.findall(sp.read_text(encoding="utf-8", errors="replace"))
+        if blocks:
+            shim = sp.parent / f"__e2e_ts_{idx}_{sp.stem}.ts"
+            shim.write_text('/// <reference types="svelte" />\n' + "\n".join(b.strip() for b in blocks if b.strip()) + "\nexport {};\n", encoding="utf-8")
+            shims.append(shim)
+    try:
+        tsc_r = subprocess.run([str(bin_dir / "tsc"), "--noEmit"], cwd=str(ws), env=env, capture_output=True, text=True, timeout=90)
+        out["tsc_noemit"] = {"ok": tsc_r.returncode == 0, "output": (tsc_r.stdout + "\n" + tsc_r.stderr).strip()[-1200:]}
+    finally:
+        for s in shims:
+            s.unlink(missing_ok=True)
+
+    bd_r = subprocess.run([str(bin_dir / "vp"), "build"], cwd=str(ws), env=env, capture_output=True, text=True, timeout=90)
+    out["vp_build"] = {"ok": bd_r.returncode == 0, "output": (bd_r.stdout + "\n" + bd_r.stderr).strip()[-1200:]}
 
     # Scan all user-authored src/ files & workspace root for bleed patterns
     bleed_hits: list[str] = []
@@ -329,9 +361,9 @@ def _setup_task_1(ws: Path) -> tuple[str, dict[str, str]]:
         "Inspect the existing workspace files first (`find_files` and `read_file`). "
         "Then build a clean multi-file enterprise grid-frequency telemetry desk split across:\n"
         "1. `src/lib/types.ts` (typed interfaces & Valibot v1.6 threshold schema using `v.pipe(...)`)\n"
-        "2. `src/lib/ChartPanel.svelte` (Svelte 5.60 runes + `lightweight-charts@5.4.0` `addSeries(LineSeries, ...)` + `UTCTimestamp` + clean `$effect` teardown)\n"
+        "2. `src/lib/ChartPanel.svelte` (Svelte 5.64.0 runes + `lightweight-charts@5.4.0` `addSeries(LineSeries, ...)` + `UTCTimestamp` + clean `$effect` teardown)\n"
         "3. `src/App.svelte` (wires `ChartPanel.svelte`, threshold validation form, and existing OKLCH variables from `src/lib/styles/tokens.css`)\n"
-        "Run `./node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --tsgo --threshold warning`, `vp lint --deny-warnings src`, and `vp build` and ensure 0 errors and 0 warnings."
+        "Run `vp check --no-fmt src`, `pnpm exec tsc --noEmit`, and `vp build` and ensure 0 errors and 0 warnings."
     )
     return prompt, {"must_exist": "src/lib/types.ts,src/lib/ChartPanel.svelte,src/App.svelte"}
 
@@ -388,9 +420,9 @@ const plates = ['Plate I — Acoustic Timber', 'Plate II — Brushed Brass', 'Pl
     prompt = (
         "Another agent started this 3-file project (`src/lib/tokens.css`, `src/lib/Header.svelte`, `src/App.svelte`). "
         "Read the existing files first without modifying `src/lib/Header.svelte` or `src/lib/tokens.css`. "
-        "Create `src/lib/attachments.ts` exporting a Svelte 5.60 `Attachment<HTMLElement>` factory `subtleTilt(maxDeg: number)` using `import type { Attachment } from 'svelte/attachments'` that respects `prefers-reduced-motion` and cleans up its pointer listeners on teardown. "
+        "Create `src/lib/attachments.ts` exporting a Svelte 5.64.0 `Attachment<HTMLElement>` factory `subtleTilt(maxDeg: number)` using `import type { Attachment } from 'svelte/attachments'` that respects `prefers-reduced-motion` and cleans up its pointer listeners on teardown. "
         "Then wire `{@attach subtleTilt(4)}` onto the plate `<button>` elements in `src/App.svelte` using `edit_file`. "
-        "Verify with `./node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --tsgo --threshold warning`, `vp lint --deny-warnings src`, and `vp build`."
+        "Verify with `vp check --no-fmt src`, `pnpm exec tsc --noEmit`, and `vp build`."
     )
     return prompt, {"must_keep_unchanged": "src/lib/Header.svelte,src/lib/tokens.css", "must_contain_attach": "src/App.svelte"}
 
@@ -451,9 +483,9 @@ $effect(() => {
     (ws / "src/lib/StatBadge.svelte").write_text(broken_child, encoding="utf-8")
     (ws / "src/App.svelte").write_text(broken_app, encoding="utf-8")
     prompt = (
-        "This existing Svelte 5.60 + TS7 workspace has broken code (`export let`, `as any`, `verbatimModuleSyntax` issues, and an uncleaned `requestAnimationFrame` leak). "
-        "Run `./node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --tsgo --threshold warning` and read the affected files first, then fix every bug surgically with `edit_file` (converting `StatBadge.svelte` to `$props()`, replacing `as any` with `UTCTimestamp`, cleaning up `cancelAnimationFrame` in `$effect` teardown). "
-        "Re-run `svelte-check --tsgo --threshold warning`, `vp lint --deny-warnings src`, and `vp build` to confirm 0 errors and 0 warnings."
+        "This existing Svelte 5.64.0 + TS 7.1 workspace has broken code (`export let`, `as any`, `verbatimModuleSyntax` issues, and an uncleaned `requestAnimationFrame` leak). "
+        "Run `vp check --no-fmt src` and `pnpm exec tsc --noEmit`, read the affected files first, then fix every bug surgically with `edit_file` (converting `StatBadge.svelte` to `$props()`, replacing `as any` with `UTCTimestamp`, cleaning up `cancelAnimationFrame` in `$effect` teardown). "
+        "Re-run `vp check --no-fmt src`, `pnpm exec tsc --noEmit`, and `vp build` to confirm 0 errors and 0 warnings."
     )
     return prompt, {}
 
@@ -487,8 +519,8 @@ def run_task(task_id: str, setup_fn, base_url: str, model: str, max_turns: int =
             "Available tools: find_files, grep_files, read_file, edit_file, write_file, run_command, update_plan.\n"
             "Rules:\n"
             "- Always inspect existing workspace files (`find_files` / `read_file`) before editing.\n"
-            "- Use strict Svelte 5.60 runes (`$state`, `$derived`, `$effect`, `$props`, `{@attach}`), TypeScript 7 (`verbatimModuleSyntax`, `erasableSyntaxOnly`, zero `: any`/`as any`), Native Modern CSS with OKLCH (zero Tailwind/`@apply`, zero Lucide, zero `svelte.config.js`).\n"
-            "- Always verify your changes with `svelte-check --tsgo --threshold warning`, `vp lint --deny-warnings src`, and `vp build`."
+            "- Use strict Svelte 5.64.0 runes (`$state`, `$derived`, `$effect`, `$props`, `{@attach}`), TypeScript 7.1 (`verbatimModuleSyntax`, `erasableSyntaxOnly`, zero `: any`/`as any`), Native Modern CSS with OKLCH (zero Tailwind/`@apply`, zero Lucide, zero `svelte.config.js`).\n"
+            "- Always verify your changes with `vp check --no-fmt src`, `pnpm exec tsc --noEmit`, and `vp build`."
         )
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": sys_prompt},
@@ -501,9 +533,11 @@ def run_task(task_id: str, setup_fn, base_url: str, model: str, max_turns: int =
             resp = _call_chat(base_url, model, messages)
             msg = resp["choices"][0]["message"]
             tcs = msg.get("tool_calls") or []
+            rc_txt = msg.get("reasoning_content")
             messages.append({
                 "role": "assistant",
                 "content": msg.get("content") or "",
+                **({"reasoning_content": rc_txt} if rc_txt else {}),
                 **({"tool_calls": tcs} if tcs else {}),
             })
             if not tcs:
@@ -526,10 +560,12 @@ def run_task(task_id: str, setup_fn, base_url: str, model: str, max_turns: int =
             reasons.append(f"blind_edits:{state['blind_edits']}")
         if gates["bleed_hits"]:
             reasons.extend(gates["bleed_hits"])
-        if not gates["svelte_check"]["ok"]:
-            reasons.append("svelte_check_failed")
-        if not gates["oxlint"]["ok"]:
-            reasons.append("oxlint_failed")
+        if not gates["svelte_compile"]["ok"]:
+            reasons.append("svelte_compile_failed")
+        if not gates["vp_check"]["ok"]:
+            reasons.append("vp_check_failed")
+        if not gates["tsc_noemit"]["ok"]:
+            reasons.append("tsc_noemit_failed")
         if not gates["vp_build"]["ok"]:
             reasons.append("vp_build_failed")
         for rel in (checks.get("must_exist") or "").split(","):
@@ -572,13 +608,17 @@ def main() -> int:
         ("task3_bug_recovery", _setup_task_3),
     ]
     if args.dry_run:
-        # Verify Task 2 starter builds clean and Task 3 starter genuinely fails svelte-check!
+        # Verify Task 2 starter builds clean and Task 3 starter genuinely fails svelte_compile/tsc!
         for tid, fn in tasks:
             with tempfile.TemporaryDirectory(prefix=f"dry_{tid}_") as td:
                 ws = Path(td)
                 fn(ws)
                 g = _run_workspace_gates(ws)
-                print(f"[DRY_RUN] {tid}: svelte_check={g['svelte_check']['ok']} oxlint={g['oxlint']['ok']} vp_build={g['vp_build']['ok']} bleed={len(g['bleed_hits'])}")
+                print(
+                    f"[DRY_RUN] {tid}: svelte_compile={g['svelte_compile']['ok']} "
+                    f"vp_check={g['vp_check']['ok']} tsc_noemit={g['tsc_noemit']['ok']} "
+                    f"vp_build={g['vp_build']['ok']} bleed={len(g['bleed_hits'])}"
+                )
         return 0
 
     results = []

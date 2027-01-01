@@ -214,7 +214,7 @@ def wrap_agentic_row(
         w_results.append({"role": "tool", "tool_call_id": call_id, "name": "write_file", "content": f"Wrote {rel} ({len(src)} bytes)."})
     messages.append({
         "role": "assistant",
-        "reasoning_content": f"Workspace confirmed (Svelte 5.59 + #lib/* subpath imports). Writing {', '.join(files.keys())} now before running typecheck, lint, build, and headless Chromium verification.",
+        "reasoning_content": f"Workspace confirmed (Svelte 5.64.0 + #lib/* subpath imports). Writing {', '.join(files.keys())} now before running typecheck, lint, build, and headless Chromium verification.",
         "content": None,
         "tool_calls": w_calls,
     })
@@ -316,7 +316,7 @@ def wrap_plan_mode_row(
             ],
         },
         {"role": "tool", "tool_call_id": "call_1", "name": "list_files", "content": "package.json\nsrc/routes/+layout.svelte\nsrc/routes/+page.svelte\nsrc/lib/tokens.css\nvite.config.ts"},
-        {"role": "tool", "tool_call_id": "call_2", "name": "read_file", "content": "1| {\"name\":\"studio-kit\",\"dependencies\":{\"svelte\":\"5.59.1\",\"@sveltejs/kit\":\"3.4.1\",\"gsap\":\"3.15.1\",\"lenis\":\"1.3.27\",\"ogl\":\"1.0.11\",\"tempus\":\"1.0.0\"}}"},
+        {"role": "tool", "tool_call_id": "call_2", "name": "read_file", "content": "1| {\"name\":\"studio-kit\",\"dependencies\":{\"svelte\":\"5.64.0\",\"@sveltejs/kit\":\"3.7.1\",\"gsap\":\"3.15.1\",\"lenis\":\"1.3.32\",\"ogl\":\"1.0.11\",\"tempus\":\"1.0.0\"}}"},
         {
             "role": "assistant",
             "reasoning_content": "Read-only inspection complete. Synthesizing the 4-section execution-ready creative architecture plan without mutating any workspace files.",

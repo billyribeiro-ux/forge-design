@@ -4,9 +4,9 @@
 Runs ALL 3 frozen benchmarks (60 prompts total: arena_briefs_20, arena_enterprise_20,
 motion_filmstrip_bench_20) against a live oMLX model with locked sampling (min_p=0.0),
 verifies every output with:
-  - SAKAE_LOCK.json policy scan (Tailwind, Lucide, SK2/Svelte 4 bans)
-  - Layer 1 Visual Kinematics Verifier (svelte-check --tsgo, vp lint, vp build,
-    Chromium CDP 1440x900 + 390x844 CLS/INP/console/page/WebGL/overflow/RAF/reduced-motion)
+  - DESIGN_CONTRACT.json policy scan (Tailwind, Lucide, SK2/Svelte 4 bans)
+  - Layer 1 Visual Kinematics Verifier (svelte/compiler, vp check, tsc --noEmit, vp build,
+    Chromium CDP 1440x900 + 768x1024 + 390x844 CLS/INP/console/page/WebGL/overflow/RAF/reduced-motion)
   - Live VLM visual-fidelity critique probe
   - Live oMLX MTP decode tok/s + MTP acceptance rate telemetry
 
@@ -28,7 +28,7 @@ from typing import Any
 
 sys.dont_write_bytecode = True
 
-ROOT = Path("/Users/billyribeiro/forge-design-27b")
+ROOT = Path(__file__).resolve().parent.parent
 EVALS_DIR = ROOT / "evals"
 VERIFIERS_DIR = ROOT / "verifiers"
 for p in (str(EVALS_DIR), str(VERIFIERS_DIR)):
@@ -46,13 +46,13 @@ from visual_kinematics_verifier import verify_candidate  # noqa: E402
 
 SYSTEM_PROMPT = (
     "You are Forge-Design-27B, an editorial UI/UX and motion engineering specialist.\n"
-    "Output a single self-contained Svelte 5.60 component (`src/App.svelte`) inside one ```svelte fenced code block containing `<script lang=\"ts\">`, markup, and `<style>` CSS.\n"
+    "Output a single self-contained Svelte 5.64.0 component (`src/App.svelte`) inside one ```svelte fenced code block containing `<script lang=\"ts\">`, markup, and `<style>` CSS.\n"
     "Editorial fonts (`Cormorant Garamond`, `Instrument Serif`, `Fraunces Variable`, `Space Grotesk Variable`, `Plus Jakarta Sans Variable`, `Rethink Sans Variable`, `Syne Variable`, `Newsreader Variable`, `Bricolage Grotesque Variable`, `Archivo Variable`, `Unbounded Variable`, `JetBrains Mono Variable`) are preloaded globally in `src/lib/fonts.css` and ready to reference directly in CSS `font-family`.\n"
     "Architecture standards:\n"
     "- Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) and standard event attributes (`onclick`, `oninput`, `onpointermove`).\n"
-    "- Author native Modern CSS with OKLCH color tokens, responsive layouts clean at `1440px` and `390px`, and accessible contrast (APCA body Lc >= 60).\n"
+    "- Author native Modern CSS with OKLCH color tokens, responsive layouts clean at `1440px`, `768px`, and `390px`, and accessible contrast (APCA body Lc >= 60).\n"
     "- Craft bespoke inline `<svg>` icons and geometric marks.\n"
-    "- Write strict TypeScript 7 (`strict: true`, `verbatimModuleSyntax`, `erasableSyntaxOnly`) with explicit `import type { ... }` for types, narrowed DOM refs (`querySelector<HTMLElement>(...)`), and typed unions or `as const` objects.\n"
+    "- Write strict TypeScript 7.1 (`strict: true`, `verbatimModuleSyntax`, `erasableSyntaxOnly`) with explicit `import type { ... }` for types, narrowed DOM refs (`querySelector<HTMLElement>(...)`), and typed unions or `as const` objects.\n"
     "- Register clean teardown in `$effect` return callbacks for `requestAnimationFrame`, GSAP/ScrollTrigger (`ctx.revert()` and `gsap.ticker.sleep()`), Lenis, and WebGL renderers.\n"
     "- Support `@media (prefers-reduced-motion: reduce)` with a settled visible hero (`opacity: 1`)."
 )

@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("/Users/billyribeiro/forge-design-27b")
+ROOT = Path(__file__).resolve().parent.parent
 WORLDS_PATH = ROOT / "config" / "aesthetic_worlds_30.json"
 
 GLOBAL_BAN_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
@@ -28,8 +28,10 @@ GLOBAL_BAN_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
     ("ban_svelte4_on_directive", re.compile(r"""\bon:(?:click|input|submit|change|keydown|pointermove|pointerdown|wheel|resize|scroll)\b"""), "Svelte 4 `on:*` directives are banned; use `onclick`, `oninput`, etc."),
     ("ban_svelte4_slot", re.compile(r"""<slot\b|createEventDispatcher\b"""), "Svelte 4 `<slot>` / `createEventDispatcher` are banned; use snippets & callback props"),
     ("ban_legacy_dollar_lib", re.compile(r"""['"]\$lib/"""), "Legacy `$lib/` alias is banned; use `#lib/*`"),
-    ("ban_legacy_sveltekit", re.compile(r"\$app/stores\b|\$app/environment\b|\$env/|\$service-worker\b|\binvalidateAll\b|\bpushState\s*\(|\breplaceState\s*\(|\{@const\b"), "Use Kit 3.5 & Svelte 5.60 module, navigation, and `{const}` APIs"),
+    ("ban_legacy_sveltekit", re.compile(r"\$app/stores\b|\$app/environment\b|\$env/|\$service-worker\b|\binvalidateAll\b|\bpushState\s*\(|\breplaceState\s*\(|\{@const\b"), "Use Kit 3.7.1 & Svelte 5.64.0 module, navigation, and `{const}` APIs"),
     ("ban_legacy_vitest", re.compile(r"""from\s+['"]vitest['"]"""), "Import test helpers from `vite-plus/test`, not `vitest`"),
+    ("ban_svelte_check", re.compile(r"""\bsvelte-check\b"""), "`svelte-check` is banned in Dec 2026 stack; use `vp check && pnpm exec tsc --noEmit`"),
+    ("ban_plain_vite_import", re.compile(r"""from\s+['"]vite['"]"""), "Import Vite helpers from `vite-plus`, not `vite`"),
     ("ban_phantom_run_check", re.compile(r"""\brun_check\b"""), "Phantom `run_check` tool does not exist; use `diagnostics` or `run_command`"),
     ("ban_ts_escapes", re.compile(r"""(?::\s*any\b|\bas\s+any\b|\bas\s+unknown\s+as\b|@ts-ignore|@ts-nocheck|oxlint-disable|eslint-disable)"""), "TypeScript/linter escape hatches are banned"),
     ("ban_rust_leak", re.compile(r"""(?:\bfn\s+main\s*\(|\buse\s+axum::|#\[derive\()"""), "Rust code is banned in Forge-Design-27B (0% Rust)"),
@@ -125,7 +127,7 @@ def audit_files(
     combined_source = "\n".join(files.values())
 
     for rel_path, src in files.items():
-        if Path(rel_path).name == "svelte.config.js":
+        if Path(rel_path).name in {"svelte.config.js", "svelte.config.ts", "svelte.config.mjs"}:
             violations.append({"file": rel_path, "rule": "ban_legacy_config", "severity": "error",
                                "detail": "Configure SvelteKit 3 inside vite.config.ts"})
         css_blocks = [src] if rel_path.endswith(".css") else CSS_BLOCKS.findall(src)

@@ -23,8 +23,8 @@ sys.dont_write_bytecode = True
 
 EVALS_DIR = Path(__file__).resolve().parent
 DESIGN_ROOT = EVALS_DIR.parent
-DEFAULT_SAKAE_LOCK_PATH = Path("/Users/billyribeiro/sakae/SAKAE_LOCK.json")
 DEFAULT_DESIGN_CONTRACT_PATH = DESIGN_ROOT / "DESIGN_CONTRACT.json"
+DEFAULT_SAKAE_LOCK_PATH = DEFAULT_DESIGN_CONTRACT_PATH
 
 ARENA_BRIEFS_PATH = EVALS_DIR / "arena_briefs_20.jsonl"
 ARENA_BRIEFS_SHA256 = "7fdcc6ea206e4cf4c29509bf6e93f8f5e67aa0e3dea37f67d70a4ddf1f585efb"
@@ -109,18 +109,30 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_sakae_policy_lock(lock_path: Path = DEFAULT_SAKAE_LOCK_PATH) -> dict[str, Any]:
+def load_sakae_policy_lock(lock_path: Path = DEFAULT_DESIGN_CONTRACT_PATH) -> dict[str, Any]:
+    """Load banned packages & forbidden syntax dynamically from local DESIGN_CONTRACT.json (or legacy lock file)."""
     if not lock_path.is_file():
-        raise ValueError(f"MISSING_SAKAE_LOCK: {lock_path} does not exist")
+        raise ValueError(f"MISSING_POLICY_LOCK: {lock_path} does not exist")
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
-    banned = lock.get("hard_banned_packages") or {}
-    tailwind = [str(p) for p in banned.get("tailwind") or ()]
-    lucide = [str(p) for p in banned.get("lucide") or ()]
-    syntax_lock = lock.get("sveltekit_3_4_and_svelte_5_60_syntax_lock") or {}
-    forbidden_syntax = [str(t) for t in syntax_lock.get("forbidden_in_gold_outputs") or ()]
-    sampling_lock = (lock.get("bonsai_2_5_end_to_end_lock") or {}).get("qwen3_8_sampling_lock") or {}
+    if "global_hard_bans" in lock:
+        bans = lock["global_hard_bans"]
+        tailwind = [str(p) for p in bans.get("forbid_tailwind") or ()]
+        lucide = [str(p) for p in bans.get("forbid_lucide") or ()]
+        forbidden_syntax = [
+            str(t)
+            for k in ("forbid_svelte4", "forbid_legacy_imports", "forbid_legacy_config")
+            for t in (bans.get(k) or ())
+        ]
+        sampling_lock = {}
+    else:
+        banned = lock.get("hard_banned_packages") or {}
+        tailwind = [str(p) for p in banned.get("tailwind") or ()]
+        lucide = [str(p) for p in banned.get("lucide") or ()]
+        syntax_lock = lock.get("sveltekit_3_7_and_svelte_5_64_syntax_lock") or lock.get("sveltekit_3_4_and_svelte_5_60_syntax_lock") or {}
+        forbidden_syntax = [str(t) for t in syntax_lock.get("forbidden_in_gold_outputs") or ()]
+        sampling_lock = (lock.get("bonsai_2_5_end_to_end_lock") or {}).get("qwen3_8_sampling_lock") or {}
     if not tailwind or not lucide or not forbidden_syntax:
-        raise ValueError(f"INVALID_SAKAE_LOCK: missing banned packages or syntax lock in {lock_path}")
+        raise ValueError(f"INVALID_POLICY_LOCK: missing banned packages or syntax lock in {lock_path}")
     return {
         "path": str(lock_path),
         "sha256": file_sha256(lock_path),

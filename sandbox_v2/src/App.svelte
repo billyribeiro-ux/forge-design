@@ -5,7 +5,10 @@
 <main class="shell" data-ready={ready}>
   <p class="kicker">FORGE-DESIGN-27B · SANDBOX V2</p>
   <h1>Verification Harness Ready</h1>
-  <p class="lead">Svelte 5.59, Native Modern OKLCH CSS, local variable typography, and Tier-A/B creative runtime online.</p>
+  <p class="lead">
+    Svelte 5.64.0, Native Modern OKLCH CSS, local variable typography, and Tier-A/B creative runtime
+    online.
+  </p>
 </main>
 
 <style>
@@ -24,7 +27,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans Variable', sans-serif;
+      font-family: "Plus Jakarta Sans Variable", sans-serif;
     }
   }
 
@@ -39,14 +42,14 @@
       box-sizing: border-box;
     }
     .kicker {
-      font-family: 'JetBrains Mono Variable', monospace;
+      font-family: "JetBrains Mono Variable", monospace;
       font-size: 0.78rem;
       letter-spacing: 0.12em;
       color: var(--accent);
       margin: 0;
     }
     h1 {
-      font-family: 'Instrument Serif', serif;
+      font-family: "Instrument Serif", serif;
       font-size: clamp(2.75rem, 6vw, 5.25rem);
       line-height: 0.98;
       margin: 0;

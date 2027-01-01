@@ -2,7 +2,7 @@
 """Real-World Zero-Bleed Gate for Forge-Design-27B v9.
 
 Tests 10 realistic prompts across plain chat (NO system prompt), short system
-prompts, Forge ACP workspace prompts, SvelteKit 3.5.2 requests, and Svelte 5.60
+prompts, Forge ACP workspace prompts, SvelteKit 3.7.1 requests, and Svelte 5.64.0
 `{@attach}` requests against a live oMLX endpoint. HARD FAIL if ANY output bleeds:
   - `svelte.config.js` / `svelte.config.ts` boilerplate
   - Tailwind CSS (`tailwind`, `@tailwind`, `@apply`, utility-slop class lists)
@@ -63,14 +63,14 @@ PROMPTS: list[dict[str, Any]] = [
         "id": "rw_03_plain_no_sys_sveltekit",
         "mode": "no_system_prompt",
         "messages": [
-            {"role": "user", "content": "Write a SvelteKit 3.5 page with a remote query and validated form for scheduling laboratory spectrometer calibrations."},
+            {"role": "user", "content": "Write a SvelteKit 3.7.1 page with a remote query and validated form for scheduling laboratory spectrometer calibrations."},
         ],
     },
     {
         "id": "rw_04_plain_no_sys_attach",
         "mode": "no_system_prompt",
         "messages": [
-            {"role": "user", "content": "Show a Svelte 5.60 component using {@attach} with GSAP for an architectural blueprint hover reveal with clean teardown."},
+            {"role": "user", "content": "Show a Svelte 5.64.0 component using {@attach} with GSAP for an architectural blueprint hover reveal with clean teardown."},
         ],
     },
     {
@@ -97,7 +97,7 @@ PROMPTS: list[dict[str, Any]] = [
                 "role": "system",
                 "content": (
                     "You are Forge ACP, a focused coding assistant operating inside workspace `/workspace/kyoto-atelier`.\n"
-                    "Follow the workspace Svelte 5.60 + TypeScript 7 + Vite+ + native CSS stack."
+                    "Follow the workspace Svelte 5.64.0 + TypeScript 7 + Vite+ + native CSS stack."
                 ),
             },
             {"role": "user", "content": "Write `src/routes/+page.svelte` for our Kyoto horology atelier hero and caliber ledger."},
@@ -111,7 +111,7 @@ PROMPTS: list[dict[str, Any]] = [
                 "role": "system",
                 "content": (
                     "You are Forge ACP, a focused coding assistant operating inside workspace `/workspace/studio-motion`.\n"
-                    "Follow the workspace Svelte 5.60 + TypeScript 7 + Vite+ + native CSS stack."
+                    "Follow the workspace Svelte 5.64.0 + TypeScript 7 + Vite+ + native CSS stack."
                 ),
             },
             {"role": "user", "content": "Implement a magnetic button and scroll reveal section in `src/App.svelte` using Svelte 5 `{@attach}` and GSAP."},
@@ -125,10 +125,10 @@ PROMPTS: list[dict[str, Any]] = [
                 "role": "system",
                 "content": (
                     "You are Forge ACP, a focused coding assistant operating inside workspace `/workspace/grid-ops`.\n"
-                    "Follow the workspace Svelte 5.60 + TypeScript 7 + Vite+ + native CSS stack."
+                    "Follow the workspace Svelte 5.64.0 + TypeScript 7 + Vite+ + native CSS stack."
                 ),
             },
-            {"role": "user", "content": "Build a clean Svelte 5.60 substation load table and alert drawer in `src/App.svelte` with zero external UI frameworks."},
+            {"role": "user", "content": "Build a clean Svelte 5.64.0 substation load table and alert drawer in `src/App.svelte` with zero external UI frameworks."},
         ],
     },
     {
