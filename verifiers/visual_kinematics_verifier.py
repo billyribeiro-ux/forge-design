@@ -903,9 +903,10 @@ def verify_candidate(
     finally:
         if vite_proc is not None:
             try:
-                os.killpg(os.getpgid(vite_proc.pid), signal.SIGKILL)
-            except Exception:
+                os.killpg(vite_proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
                 pass
+            vite_proc.communicate(timeout=10)
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 

@@ -39,9 +39,10 @@ sys.dont_write_bytecode = True
 TRAINER_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TRAINER_DIR.parent
 OMLX_SITE = "/Applications/oMLX.app/Contents/Resources/Python/framework-mlx-base/lib/python3.11/site-packages"
-for _p in (str(TRAINER_DIR), OMLX_SITE):
-    if _p not in sys.path and Path(_p).exists():
-        sys.path.insert(0, _p)
+if str(TRAINER_DIR) not in sys.path:
+    sys.path.insert(0, str(TRAINER_DIR))
+if sys.version_info[:2] == (3, 11) and OMLX_SITE not in sys.path and Path(OMLX_SITE).is_dir():
+    sys.path.append(OMLX_SITE)
 
 from train_release_v7 import (  # noqa: E402
     BASE_REVISION,
